@@ -1,0 +1,95 @@
+/* Desktop-full layout: sidebar navigation + dashboard feel */
+:root{ --sidebar-w: 250px; --brand:#2563eb; --bg:#f4f3ee; --panel:#fffdf9; --text:#27313a; --muted:#67717b; --border:#e6e6df; }
+
+@media (min-width: 1024px){
+  html, body { height:100%; }
+  body {
+    position: static !important;
+    inset: auto !important;
+    overflow: auto !important;
+    display: block !important;
+    background: var(--bg) !important;
+    padding: 0 !important;
+  }
+
+  /* Sidebar */
+  .desktop-sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 22px 16px;
+    display: flex !important;
+    flex-direction: column;
+    z-index: 200;
+    box-shadow: 4px 0 24px rgba(2,6,23,.15);
+  }
+  .desktop-sidebar .sb-brand { display:flex; align-items:center; gap:10px; padding:4px 8px 18px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:14px; }
+  .desktop-sidebar .sb-logo { width:38px; height:38px; border-radius:12px; background:#fff; border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding:3px; }
+  .desktop-sidebar .sb-logo img { display:block; width:100%; height:100%; object-fit:contain; border-radius:7px; }
+  .desktop-sidebar .sb-title { font:800 18px 'Poppins','Plus Jakarta Sans',sans-serif; color:#fff; line-height:1.1; }
+  .desktop-sidebar .sb-title span { color:#60a5fa; }
+  .desktop-sidebar .sb-sub { font-size:11px; color:#94a3b8; }
+  .desktop-sidebar .sb-nav { display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+  .desktop-sidebar .sb-link { display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; color:#cbd5e1; text-decoration:none; font:600 13px 'Poppins','Plus Jakarta Sans',sans-serif; transition:.15s; }
+  .desktop-sidebar .sb-link i { width:18px; text-align:center; font-size:15px; }
+  .desktop-sidebar .sb-link:hover { background:rgba(255,255,255,.06); color:#fff; }
+  .desktop-sidebar .sb-link.active { background:#2563eb; color:#fff; }
+  .desktop-sidebar .sb-link.primary { margin-top:6px; background:rgba(37,99,235,.18); color:#93c5fd; border:1px dashed rgba(96,165,250,.4); }
+  .desktop-sidebar .sb-footer { margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); font-size:11px; color:#94a3b8; }
+  .desktop-sidebar .sb-user { display:flex; align-items:center; gap:10px; margin-bottom:10px; color:#e2e8f0; }
+  .desktop-sidebar .sb-avatar { width:34px; height:34px; border-radius:10px; background:#2563eb; display:flex; align-items:center; justify-content:center; font-weight:700; }
+
+  /* Hide mobile bottom nav on desktop */
+  .bottom-nav { display:none !important; }
+
+  /* Generic page shells shift right */
+  .app-container,
+  .admin-app,
+  .search-container,
+  .notification-container,
+  .upload-container,
+  .detail-container {
+    margin-left: calc(var(--sidebar-w) + 24px) !important;
+    margin-right: 24px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    max-width: none !important;
+    width: calc(100% - var(--sidebar-w) - 48px) !important;
+    min-height: calc(100vh - 40px) !important;
+    border-radius: 20px !important;
+  }
+
+  /* Home specific */
+  .app-container { height:auto !important; overflow:visible !important; }
+  .main-content { padding: 28px 28px 40px 28px !important; overflow:visible !important; }
+  .barang-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; }
+
+  /* Profile dashboard */
+  .profile-hero { border-radius:20px 20px 0 0 !important; }
+  .content-wrap { grid-template-columns: 1.4fr .8fr !important; }
+  .posts-container { grid-template-columns: 1fr 1fr !important; }
+
+  /* Search */
+  .item-list { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)) !important; }
+  .search-container { padding-bottom: 30px !important; }
+
+  /* Notifications */
+  .notification-container { padding-bottom: 30px !important; }
+  .notification-content { max-width: 1000px !important; }
+
+  /* Upload/Detail */
+  .upload-content { max-width: none !important; }
+  .detail-container { grid-template-columns: minmax(0,1.05fr) minmax(0,1fr) !important; }
+  .detail-image { min-height: 0 !important; }
+
+  /* Sampah */
+  .trash-list-container { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)) !important; }
+
+  /* Login/register keep centered but on desktop background */
+  .login-card { margin: 40px auto !important; }
+}
+
+/* Hide sidebar markup on mobile by default */
+.desktop-sidebar { display:none; }

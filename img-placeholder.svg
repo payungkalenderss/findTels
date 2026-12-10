@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Tanpa foto">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef5ff"/>
+      <stop offset="100%" stop-color="#e2ecfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g fill="none" stroke="#9db6d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M136 118h128l14 30v62a12 12 0 0 1-12 12H134a12 12 0 0 1-12-12v-62z"/>
+    <path d="M136 118l18-24h92l18 24"/>
+    <path d="M182 148h36"/>
+  </g>
+  <text x="200" y="250" text-anchor="middle" font-family="Poppins, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#7d97b8">Tanpa foto</text>
+</svg>

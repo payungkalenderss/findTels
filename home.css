@@ -1,0 +1,592 @@
+/* =========================================
+   FINDTELS - HOME
+   Visual mengikuti referensi
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #1167e8;
+    --blue-dark: #0758cf;
+    --blue-light: #eaf4ff;
+    --green: #116d76;
+    --text: #17233c;
+    --muted: #7b8799;
+    --white: #ffffff;
+    --border: #e5ebf2;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #dcecff;
+    color: var(--text);
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: #ffffff;
+    padding: 22px 18px 105px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    text-align: center;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.header-title h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #17233c;
+}
+
+.header-title h1 span {
+    color: var(--blue);
+}
+
+/* Dekorasi kecil kiri kanan */
+
+.title-decoration {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transform: rotate(-15deg);
+}
+
+.title-decoration.right {
+    transform: rotate(15deg);
+}
+
+.title-decoration span {
+    width: 8px;
+    height: 2px;
+    border-radius: 10px;
+    background: var(--blue);
+}
+
+.title-decoration span:nth-child(2) {
+    width: 5px;
+}
+
+.title-decoration span:nth-child(3) {
+    width: 3px;
+}
+
+.subtitle {
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #4f5d72;
+}
+
+.title-line {
+    width: 45px;
+    height: 3px;
+    background: #17233c;
+    border-radius: 20px;
+    margin: 10px auto 17px;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-box {
+    width: 100%;
+    height: 47px;
+    border: 1px solid #dfe6ee;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 15px;
+    gap: 10px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 15px rgba(36, 82, 130, 0.07);
+}
+
+.search-box i {
+    font-size: 14px;
+    color: #65748a;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+
+    width: 100%;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+
+    color: var(--text);
+}
+
+.search-box input::placeholder {
+    color: #8b96a6;
+}
+
+/* =========================================
+   REPORT CARDS
+========================================= */
+
+.report-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-top: 17px;
+}
+
+.report-card {
+    min-height: 145px;
+
+    padding: 17px 13px;
+
+    border-radius: 20px;
+
+    text-decoration: none;
+    color: white;
+
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 22px rgba(34, 86, 145, 0.13);
+
+    transition: 0.2s;
+}
+
+.report-card:hover {
+    transform: translateY(-2px);
+}
+
+.report-card.lost {
+    background:
+        linear-gradient(
+            145deg,
+            #116ff0,
+            #0758cf
+        );
+}
+
+.report-card.found {
+    background:
+        linear-gradient(
+            145deg,
+            #15757d,
+            #075f68
+        );
+}
+
+/* Icon */
+
+.report-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 13px;
+
+    background: rgba(255,255,255,0.18);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    margin-bottom: 12px;
+}
+
+.report-icon i {
+    font-size: 24px;
+    opacity: 0.9;
+}
+
+.report-icon span {
+    position: absolute;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    top: 8px;
+    right: 8px;
+}
+
+.report-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+.report-card p {
+    font-size: 9px;
+    line-height: 1.55;
+
+    color: rgba(255,255,255,0.86);
+}
+
+/* =========================================
+   BARANG TERBARU
+========================================= */
+
+.latest-section {
+    margin-top: 24px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.section-header a {
+    text-decoration: none;
+
+    color: var(--blue);
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.section-header a i {
+    margin-left: 3px;
+    font-size: 8px;
+}
+
+/* =========================================
+   ITEM GRID
+========================================= */
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 9px;
+}
+
+.item-card {
+    text-decoration: none;
+    color: var(--text);
+
+    min-width: 0;
+}
+
+.item-image {
+    width: 100%;
+    height: 116px;
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+    background: #edf2f7;
+
+    margin-bottom: 7px;
+}
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+.item-card h3 {
+    font-size: 9px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-card p {
+    font-size: 7px;
+    color: #7c8899;
+
+    margin-top: 4px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-card > span {
+    display: block;
+
+    font-size: 7px;
+
+    color: #9aa5b3;
+
+    margin-top: 3px;
+}
+
+/* =========================================
+   PROMO SECTION
+========================================= */
+
+.promo-section {
+    min-height: 190px;
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border-radius: 21px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #edf6ff,
+            #e2f0ff
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    overflow: hidden;
+}
+
+.promo-text {
+    width: 53%;
+}
+
+.promo-text h2 {
+    font-size: 16px;
+    line-height: 1.4;
+
+    font-weight: 700;
+}
+
+.promo-text h2 span {
+    color: var(--blue);
+}
+
+.promo-text p {
+    font-size: 8px;
+    line-height: 1.6;
+
+    color: #718096;
+
+    margin-top: 9px;
+}
+
+/* Ilustrasi */
+
+.promo-image {
+    width: 45%;
+    height: 145px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.promo-image img {
+    width: 100%;
+    max-height: 145px;
+
+    object-fit: contain;
+}
+
+/* =========================================
+   FLOATING BUTTON
+========================================= */
+
+.fab {
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 42px;
+
+    transform: translateX(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: var(--blue);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 19px;
+
+    box-shadow:
+        0 7px 18px rgba(17,103,232,0.35);
+
+    z-index: 20;
+}
+
+.fab:hover {
+    background: var(--blue-dark);
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.bottom-nav {
+    position: fixed;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 430px;
+
+    height: 69px;
+
+    background: white;
+
+    border-top: 1px solid #e8edf3;
+
+    display: grid;
+    grid-template-columns:
+        1fr
+        1fr
+        1fr
+        1fr
+        1fr;
+
+    align-items: center;
+
+    padding: 5px 10px;
+
+    z-index: 15;
+}
+
+.nav-item {
+    height: 55px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    text-decoration: none;
+
+    color: #8a96a7;
+
+    font-size: 8px;
+
+    font-weight: 500;
+}
+
+.nav-item i {
+    font-size: 17px;
+}
+
+.nav-item.active {
+    color: var(--blue);
+}
+
+.nav-item.active i {
+    font-weight: 900;
+}
+
+/* =========================================
+   PLUS NAV
+========================================= */
+
+.nav-plus {
+    width: 46px;
+    height: 46px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background: var(--blue);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 19px;
+
+    box-shadow:
+        0 6px 15px rgba(17,103,232,0.3);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (min-width: 700px) {
+
+    body {
+        padding: 30px 0;
+    }
+
+    .container {
+        border-radius: 28px;
+
+        box-shadow:
+            0 20px 70px rgba(30,80,140,0.18);
+    }
+
+    .bottom-nav {
+        bottom: 30px;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .fab {
+        bottom: 72px;
+    }
+}

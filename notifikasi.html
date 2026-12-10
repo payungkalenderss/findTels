@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+
+    <title>Notifikasi - findTels</title>
+
+    <link rel="stylesheet" href="notifikasi.css">
+    <link rel="stylesheet" href="desktop-full.css">
+    <link rel="stylesheet" href="notif-badge.css">
+<link rel="stylesheet" href="ui.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+
+<body>
+
+<aside class="desktop-sidebar">
+  <div class="sb-brand"><div class="sb-logo"><img src="img/logo-telesandi.png" alt="Logo findTels"></div><div><div class="sb-title">find<span>Tels</span></div><div class="sb-sub">SMK Telesandi Bekasi</div></div></div>
+  <nav class="sb-nav">
+    <a href="home.html" class="sb-link"><i class="fa-solid fa-house"></i> Beranda</a>
+    <a href="search.html" class="sb-link"><i class="fa-solid fa-magnifying-glass"></i> Cari Barang</a>
+    <a href="upload.html" class="sb-link primary"><i class="fa-solid fa-plus"></i> Laporkan Barang Hilang</a>
+    <a href="notifikasi.html" class="sb-link active"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span> Notifikasi</a>
+    <a href="chat.html" class="sb-link"><span class="chat-link-wrap"><i class="fa-solid fa-comments"></i><span class="chat-badge" data-chat-badge hidden>0</span></span> Pesan &amp; Klaim</a>
+    <a href="profile.html" class="sb-link"><i class="fa-solid fa-user"></i> Profil</a>
+    <a href="sampah.html" class="sb-link"><i class="fa-solid fa-trash-can"></i> Sampah</a>
+  </nav>
+  <div class="sb-footer"><div>Notifikasi.</div></div>
+</aside>
+<div class="notification-container">
+
+    <!-- HEADER -->
+
+    <header class="notification-header">
+
+        <a href="home.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <h1>Notifikasi</h1>
+
+        <button class="read-btn" id="readAll" type="button">
+            Tandai dibaca
+        </button>
+
+    </header>
+
+
+    <!-- NOTIFIKASI -->
+
+    <main class="notification-content">
+
+        <section class="browser-notify-card" id="browserNotifyCard">
+            <div class="bn-icon"><i class="fa-regular fa-bell"></i></div>
+            <div class="bn-body">
+                <h3>Notifikasi di browser</h3>
+                <p>Tampilkan pop-up saat ada notifikasi baru dan web findTels sedang dibuka.</p>
+                <p class="browser-notify-hint" id="browserNotifyHint">Nonaktif. Aktifkan untuk melihat pop-up notifikasi di browser.</p>
+            </div>
+            <div class="bn-actions">
+                <button type="button" class="bn-toggle" id="browserNotifyToggle" role="switch" aria-checked="false" aria-label="Aktifkan notifikasi browser"><span></span></button>
+                <button type="button" class="bn-test" id="browserNotifyTest" disabled>Uji</button>
+            </div>
+        </section>
+
+        <div class="notification-title">
+            <h2>Terbaru</h2>
+            <span id="notificationCount">0 baru</span>
+        </div>
+
+        <div id="notifTerbaru"></div>
+
+        <div class="notification-title previous" id="prevHeader" style="display:none;">
+            <h2>Sebelumnya</h2>
+        </div>
+
+        <div id="notifSebelumnya"></div>
+
+        <div id="notifEmpty" class="notif-empty" style="display:none;">
+            <i class="fa-regular fa-bell"></i>
+            <h3>Belum ada notifikasi</h3>
+            <p>Notifikasi akan muncul saat kamu membuat laporan barang hilang atau menandai barang sudah dikembalikan.</p>
+        </div>
+
+    </main>
+
+
+    <!-- BOTTOM NAV -->
+
+    <nav class="bottom-nav">
+
+        <a href="home.html" class="nav-item">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Home</span>
+
+        </a>
+
+
+        <a href="search.html" class="nav-item">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <span>Cari</span>
+
+        </a>
+
+
+        <a href="upload.html" class="nav-plus">
+
+            <i class="fa-solid fa-plus"></i>
+
+        </a>
+
+
+        <a href="notifikasi.html" class="nav-item active">
+
+            <span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span>
+
+            <span>Notif</span>
+
+        </a>
+
+
+        <a href="profile.html" class="nav-item">
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>Profil</span>
+
+        </a>
+
+    </nav>
+
+</div>
+
+
+<script src="api.js"></script>
+<script src="auth.js"></script>
+<script src="notif-badge.js"></script>
+<script src="ui.js"></script>
+<script src="browser-notify.js"></script>
+<script src="notifikasi.js"></script>
+
+</body>
+
+</html>

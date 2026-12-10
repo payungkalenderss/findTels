@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - findTels</title>
+
+    <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+    <link rel="stylesheet" href="Login.css">
+    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+
+<body>
+
+    <div class="login-card register-card">
+
+        <div class="logo-login">
+            <img src="img/logo-telesandi.png" alt="Logo SMK Telekomunikasi Telesandi Bekasi" class="brand-logo">
+            <h1>find<span>Tels</span></h1>
+            <p class="brand-sub">SMK Telekomunikasi Telesandi Bekasi</p>
+        </div>
+
+        <div class="register-heading">
+            <h2>Buat Akun</h2>
+            <p>Buat akun untuk melapor dan mencari barang.</p>
+        </div>
+
+        <!-- Data disimpan ke database akun (auth.js) -->
+        <form id="registerForm" novalidate>
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="registerName" name="name" placeholder="Masukkan Nama Lengkap"
+                       autocomplete="name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="registerEmail" name="email" placeholder="Masukkan Email"
+                       autocomplete="email" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <select id="registerStatus" name="status" required>
+                    <option value="">Pilih Status</option>
+                    <option value="Siswa">Siswa SMK Telesandi</option>
+                    <optgroup label="OSIS">
+                        <option value="OSIS Inti">OSIS Inti</option>
+                        <option value="Anggota OSIS">Anggota OSIS</option>
+                    </optgroup>
+                    <optgroup label="Ambalan">
+                        <option value="Dewan Ambalan">Dewan Ambalan</option>
+                        <option value="Ambalan">Ambalan</option>
+                    </optgroup>
+                    <option value="Guru">Guru</option>
+                    <option value="Tenaga Pendidik">Tenaga Pendidik</option>
+                    <option value="Staf Sekolah">Staf Sekolah</option>
+                    <option value="Keamanan Sekolah">Keamanan Sekolah</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+            </div>
+
+            <div id="siswaFields" style="display:none;">
+                <div class="input-group">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <select id="registerTingkat">
+                        <option value="">Pilih Tingkat</option>
+                        <option value="10">Kelas 10</option>
+                        <option value="11">Kelas 11</option>
+                        <option value="12">Kelas 12</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-chevron"></i>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-book"></i>
+                    <select id="registerJurusan">
+                        <option value="">Pilih Jurusan</option>
+                        <option value="RPL">RPL</option>
+                        <option value="TKJ">TKJ</option>
+                        <option value="DKV">DKV</option>
+                        <option value="Transmisi">Transmisi</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-chevron"></i>
+                </div>
+                <div class="input-group" id="kelasNumberGroup" style="display:none;">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <select id="registerKelasNo">
+                        <option value="">Pilih Nomor Kelas</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-chevron"></i>
+                </div>
+            </div>
+
+            <input type="hidden" id="registerRole" name="role" value="">
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="registerPassword" name="password" class="has-toggle" placeholder="Buat Password (min. 6 karakter)"
+                       autocomplete="new-password" required>
+                <button type="button" class="toggle-password" data-target="registerPassword"
+                        aria-label="Tampilkan password">
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="registerConfirm" name="confirm" class="has-toggle" placeholder="Ulangi Password"
+                       autocomplete="new-password" required>
+                <button type="button" class="toggle-password" data-target="registerConfirm"
+                        aria-label="Tampilkan password">
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+            </div>
+
+            <label class="consent-card" for="registerConsent">
+                <input type="checkbox" id="registerConsent">
+                <span class="consent-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                <span class="consent-text">
+                    <strong>Saya mempercayai findTels.</strong>
+                    Data pribadi saya <b>tidak akan disebar, dijual, atau dibagikan</b> kepada pihak lain. Hanya saya yang mengetahui data tersebut, dan data hanya dipakai untuk akun serta identitas laporan saya.
+                </span>
+            </label>
+            <p class="consent-error" id="registerConsentError" role="alert"></p>
+
+            <p class="form-message" id="registerMessage" role="alert"></p>
+
+            <button type="submit" class="btn-masuk">Buat Akun</button>
+
+        </form>
+
+        <div class="register">
+            Sudah punya akun? <a href="login.html">Masuk</a>
+        </div>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    <script src="register.js"></script>
+
+</body>
+</html>

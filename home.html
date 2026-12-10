@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>Barang Hilang Tels - Beranda</title>
+  <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desktop-full.css">
+  <link rel="stylesheet" href="notif-badge.css">
+  <link rel="stylesheet" href="ui.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+    :root {
+      --brand: #2563eb;
+      --brand-600: #1d4ed8;
+      --brand-050: #eef3fc;
+      --ink: #27313a;
+      --muted: #67717b;
+      --line: #e6e6df;
+      --surface: #fffdf9;
+      --bg-soft: #f4f3ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-soft);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: transparent;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .main-content {
+      padding: 20px 16px 10px;
+    }
+
+    /* ============ TOPBAR ============ */
+    .home-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-logo {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .topbar-greet { min-width: 0; }
+    .topbar-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--brand-600);
+    }
+    .topbar-greet h1 {
+      margin-top: 3px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-greet p {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Tombol tema sudah ada di topbar beranda, jadi tombol apung tidak perlu dobel. */
+    body .theme-toggle { display: none; }
+
+    .home-chat-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--brand-600);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--tels-shadow-sm, 0 2px 8px rgba(15,23,42,.05));
+      transition: .18s ease;
+    }
+    .home-chat-link:hover { border-color: var(--tels-brand-200, #bfdbfe); background: var(--brand-050); }
+    .home-chat-link .chat-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-chat-link .chat-badge[hidden] { display: none; }
+
+    .home-theme-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--brand-600);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      transition: .18s ease;
+      box-shadow: var(--tels-shadow-sm, 0 2px 8px rgba(15,23,42,.05));
+    }
+    .home-theme-btn:hover { background: var(--brand-050); border-color: var(--tels-brand-200, #bfdbfe); }
+    @media (max-width: 559px) {
+      .home-chat-link .chat-text { display: none; }
+      .home-top-actions { gap: 6px; }
+    }
+
+    /* ============ HERO ============ */
+    .home-hero {
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .home-hero h2 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .home-hero p {
+      margin-top: 5px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .hero-search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+      padding: 0 12px;
+      height: 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: var(--surface);
+    }
+    .hero-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37,99,235,.10); }
+    .hero-search i { color: #94a3b8; font-size: 13px; }
+    .hero-search input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .hero-search input::placeholder { color: #9aa6b8; font-size: 12.5px; font-weight: 400; }
+    .hero-search kbd { display: none; }
+
+    /* ============ STATS ============ */
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 14px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .stat-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 8px;
+      background: var(--surface);
+      border: 0;
+      border-radius: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: background .15s ease;
+    }
+    .stat-tile:hover { background: #f8fafc; }
+    .stat-tile strong {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .stat-tile span.st-label { font-size: 10px; font-weight: 500; color: var(--muted); }
+    .stat-tile.is-active { background: #eff6ff; box-shadow: inset 0 -3px 0 var(--brand); }
+
+    /* ============ TOOLBAR (filter lanjutan + tersimpan) ============ */
+    .home-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+    .tool-btn:hover { border-color: #b9c0bb; }
+    .tool-btn i { font-size: 11px; color: var(--muted); }
+    .tool-btn .tool-caret { margin-left: 1px; transition: transform .18s ease; }
+    .tool-btn[aria-expanded="true"] { border-color: var(--brand); color: var(--brand-600); }
+    .tool-btn[aria-expanded="true"] .tool-caret { transform: rotate(180deg); }
+    .tool-btn.saved-toggle { margin-left: auto; }
+    .tool-btn.saved-toggle.active {
+      background: var(--brand-050);
+      border-color: #b7cdf7;
+      color: var(--brand-600);
+    }
+    .tool-btn.saved-toggle.active i { color: var(--brand); }
+
+    /* ============ FILTER LANJUTAN ============ */
+    .home-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .home-filters[hidden] { display: none; }
+    .home-filters .filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .home-filters .filter-field.span-2 { grid-column: 1 / -1; }
+    .home-filters label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .home-filters input,
+    .home-filters select {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      outline: none;
+    }
+    .home-filters input:focus,
+    .home-filters select:focus { border-color: var(--brand); background: #fff; }
+    .filter-reset {
+      grid-column: 1 / -1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--brand-600);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-reset:hover { background: var(--brand-050); }
+
+    /* ============ SECTION ============ */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 2px 12px;
+    }
+    .section-header h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .section-subtitle {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      color: var(--brand-600);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .section-link:hover { text-decoration: underline; }
+
+    /* ============ GRID ============ */
+    .barang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .15s ease;
+      text-align: left;
+      min-width: 0;
+    }
+    .item-card:hover { border-color: #94a3b8; }
+    .item-card:active { border-color: var(--brand); }
+
+    .item-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #eef2f7;
+      overflow: hidden;
+    }
+    .item-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .type-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .type-badge.lost { background: #fff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .type-badge.found { background: #fff; color: #0f766e; border: 1px solid #99f6e4; }
+    .type-badge.returned { background: #fff; color: #047857; border: 1px solid #a7f3d0; }
+
+    .card-owner-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, .82);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 600;
+    }
+
+    .card-save-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255,255,255,.95);
+      color: #475569;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .card-save-btn:hover { color: var(--brand-600); border-color: #94a3b8; }
+    .card-save-btn.saved { color: var(--brand-600); border-color: var(--brand-200, #bfdbfe); background: var(--brand-050); }
+
+    .card-claim-btn {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .card-claim-btn:hover { background: var(--brand-600); }
+
+    .item-info {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .item-info h4 {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.35;
+    }
+    .item-info p {
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .item-info p i { font-size: 9px; color: #94a3b8; flex-shrink: 0; }
+    .item-meta {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      color: #94a3b8;
+      min-width: 0;
+    }
+    .item-meta .meta-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 500;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ============ BOTTOM NAV ============ */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(14px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(226, 232, 240, .9);
+      z-index: 100;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 9.5px;
+      font-weight: 500;
+      border-radius: 12px;
+      transition: color .15s;
+    }
+    .nav-item i { font-size: 17px; }
+    .nav-item.active { color: var(--brand); }
+    .nav-item.active i { transform: translateY(-1px); }
+    .add-btn {
+      width: 48px;
+      height: 48px;
+      margin-top: -22px;
+      border-radius: 12px;
+      background: #1d4ed8;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      border: 3px solid #f5f7fa;
+    }
+
+    /* Desktop adjustments */
+    @media (min-width: 560px) {
+      .app-container { max-width: 720px; }
+      .bottom-nav { max-width: 720px; }
+      .barang-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+      .home-hero { padding: 24px 24px 22px; }
+      .home-hero h2 { font-size: 24px; }
+    }
+    @media (min-width: 900px) {
+      .app-container { max-width: 1100px; }
+      .bottom-nav { max-width: 1100px; }
+    }
+    @media (min-width: 1024px) {
+      /* Di desktop, chat & profil sudah ada di sidebar — jangan diulang di topbar. */
+      .home-chat-link { display: none; }
+      body { background: var(--bg-soft); }
+      .app-container { max-width: 1180px; min-height: 100vh; padding-bottom: 40px; }
+      .main-content { padding: 30px 34px 40px; }
+      .home-topbar { margin-bottom: 20px; }
+      .topbar-greet h1 { font-size: 21px; }
+      .topbar-greet p { font-size: 12px; }
+      .home-hero { padding: 22px 24px 20px; border-radius: 10px; }
+      .home-hero h2 { font-size: 24px; max-width: 460px; }
+      .home-hero p { font-size: 13px; max-width: 440px; }
+      .hero-search { max-width: 520px; height: 46px; margin-top: 16px; }
+      .home-stats { max-width: 620px; gap: 1px; margin-top: 16px; }
+      .stat-tile { padding: 12px 14px; }
+      .stat-tile strong { font-size: 20px; }
+      .stat-tile span.st-label { font-size: 11px; }
+      .section-header { margin: 18px 2px 14px; }
+      .section-header h2 { font-size: 18px; }
+      .section-subtitle { font-size: 12px; }
+      .barang-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+      .item-info { padding: 12px 13px 13px; }
+      .item-info h4 { font-size: 14px; }
+      .item-info p { font-size: 12px; }
+      .item-meta { font-size: 11px; }
+      .type-badge { font-size: 10px; padding: 4px 8px; }
+      .bottom-nav { display: none; }
+    }
+  </style>
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+<body>
+
+  <aside class="desktop-sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo"><img src="img/logo-telesandi.png" alt="Logo findTels"></div>
+      <div><div class="sb-title">find<span>Tels</span></div><div class="sb-sub">SMK Telesandi Bekasi</div></div>
+    </div>
+    <nav class="sb-nav">
+      <a href="home.html" class="sb-link active"><i class="fa-solid fa-house"></i> Beranda</a>
+      <a href="search.html" class="sb-link"><i class="fa-solid fa-magnifying-glass"></i> Cari Barang</a>
+      <a href="upload.html" class="sb-link primary"><i class="fa-solid fa-plus"></i> Laporkan Barang Hilang</a>
+      <a href="notifikasi.html" class="sb-link"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span> Notifikasi</a>
+      <a href="chat.html" class="sb-link"><span class="chat-link-wrap"><i class="fa-solid fa-comments"></i><span class="chat-badge" data-chat-badge hidden>0</span></span> Pesan &amp; Klaim</a>
+      <a href="profile.html" class="sb-link"><i class="fa-solid fa-user"></i> Profil</a>
+      <a href="sampah.html" class="sb-link"><i class="fa-solid fa-trash-can"></i> Sampah</a>
+    </nav>
+    <div class="sb-footer"><div class="sb-user"><div class="sb-avatar"><i class="fa-solid fa-user"></i></div><div><div style="font-weight:700;color:#fff">findTels</div><div>SMK Telesandi</div></div></div><div>Laporan hilang &amp; temuan sekolah.</div></div>
+  </aside>
+
+  <div class="app-container">
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+      <div class="home-topbar">
+        <div class="topbar-brand">
+          <img class="topbar-logo" src="img/logo-telesandi.png" alt="Logo SMK Telekomunikasi Telesandi Bekasi">
+          <div class="topbar-greet">
+            <p class="topbar-kicker">SMK Telekomunikasi Telesandi Bekasi</p>
+            <h1 id="homeGreeting">Halo!</h1>
+            <p id="homeSubGreeting">Laporan barang hilang dan temuan sekolah.</p>
+          </div>
+        </div>
+        <div class="home-top-actions">
+          <a class="home-chat-link" href="chat.html" id="homeChatLink" title="Pesan &amp; klaim">
+            <i class="fa-solid fa-comments"></i>
+            <span class="chat-text">Pesan</span>
+            <span class="chat-badge" id="homeChatBadge" hidden>0</span>
+          </a>
+          <button class="home-theme-btn" type="button" data-theme-toggle aria-label="Gunakan tema gelap" title="Gunakan tema gelap">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <section class="home-hero">
+        <h2>Cari barangmu.</h2>
+        <p>Laporan hilang dan temuan warga sekolah.</p>
+
+        <div class="hero-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="homeSearch" placeholder="Cari barang, lokasi, atau kategori..." autocomplete="off" aria-label="Cari barang">
+          <kbd>Enter</kbd>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <div class="home-stats" role="group" aria-label="Ringkasan laporan">
+        <button type="button" class="stat-tile lost" data-view="lost" aria-label="Lihat barang hilang" aria-pressed="false">
+          <strong id="countLost">0</strong>
+          <span class="st-label">Hilang</span>
+        </button>
+        <button type="button" class="stat-tile found" data-view="found" aria-label="Lihat barang ditemukan" aria-pressed="false">
+          <strong id="countFound">0</strong>
+          <span class="st-label">Ditemukan</span>
+        </button>
+        <button type="button" class="stat-tile returned" data-view="returned" aria-label="Lihat barang dikembalikan" aria-pressed="false">
+          <strong id="countReturned">0</strong>
+          <span class="st-label">Dikembalikan</span>
+        </button>
+        <button type="button" class="stat-tile total" data-view="all" aria-label="Lihat semua barang" aria-pressed="false">
+          <strong id="countTotal">0</strong>
+          <span class="st-label">Total</span>
+        </button>
+      </div>
+
+      <!-- TOOLBAR: filter lanjutan + tersimpan -->
+      <div class="home-toolbar">
+        <button type="button" class="tool-btn" id="filterToggle" aria-expanded="false" aria-controls="homeFilters">
+          <i class="fa-solid fa-sliders"></i> Filter
+          <i class="fa-solid fa-chevron-down tool-caret"></i>
+        </button>
+        <button type="button" class="tool-btn saved-toggle" id="savedToggle" aria-pressed="false">
+          <i class="fa-regular fa-bookmark"></i> Tersimpan
+        </button>
+      </div>
+
+      <!-- FILTER KATEGORI / LOKASI / WAKTU (dibuka lewat tombol Filter) -->
+      <div class="home-filters" id="homeFilters" aria-label="Filter laporan" hidden>
+        <div class="filter-field">
+          <label for="filterKategori">Kategori</label>
+          <select id="filterKategori"><option value="">Semua kategori</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="filterLokasi">Lokasi</label>
+          <input type="text" id="filterLokasi" placeholder="Contoh: Kantin, Ruang 10" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="filterDari">Dari tanggal</label>
+          <input type="date" id="filterDari">
+        </div>
+        <div class="filter-field">
+          <label for="filterSampai">Sampai tanggal</label>
+          <input type="date" id="filterSampai">
+        </div>
+        <button type="button" class="filter-reset" id="filterReset">
+          <i class="fa-solid fa-rotate-left"></i> Reset filter
+        </button>
+      </div>
+
+      <!-- SECTION -->
+      <div class="section-header">
+        <div>
+          <h2 id="sectionTitle">Semua Barang</h2>
+          <p id="sectionSubtitle" class="section-subtitle">Laporan terbaru warga sekolah</p>
+        </div>
+      </div>
+
+      <!-- GRID -->
+      <div id="containerBarang" class="barang-grid" aria-live="polite">
+        <div class="tels-empty" style="grid-column:1/-1;">
+          <div class="tels-empty-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          <h3>Memuat laporan...</h3>
+          <p>Sebentar, kami mengambil data barang terbaru.</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- NAVBAR BAWAH -->
+    <nav class="bottom-nav">
+      <a href="home.html" class="nav-item active">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="search.html" class="nav-item">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Cari</span>
+      </a>
+      <a href="upload.html" class="add-btn" aria-label="Laporkan barang">
+        <i class="fa-solid fa-plus"></i>
+      </a>
+      <a href="notifikasi.html" class="nav-item">
+        <span class="bell-wrap"><i class="fa-regular fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span>
+        <span>Notifikasi</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- BACKEND API & AUTH -->
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="notif-badge.js"></script>
+  <script src="ui.js"></script>
+  <script src="browser-notify.js"></script>
+
+  <script>
+    // Wajib login sebelum masuk beranda
+    if (window.TelsAuth && !TelsAuth.getSession()) {
+      window.location.replace("login.html");
+    }
+
+    const state = { view: "all", query: "", category: "", lokasi: "", from: "", to: "" };
+    let allItems = [];
+    let savedIds = new Set();
+    let currentUserId = null;
+
+    function isReturned(item) { return item && item.status === "returned"; }
+    function isFoundReport(item) { return item && !item.deleted && !isReturned(item) && item.type === "found"; }
+    function isLostReport(item) { return item && !item.deleted && !isReturned(item) && item.type !== "found"; }
+    function reportTime(item) {
+      const created = Number(item && item.createdAt) || 0;
+      if (created) return created;
+      const idTime = Number(item && item.id) || 0;
+      if (idTime) return idTime;
+      if (item && item.tanggal) {
+        const t = Date.parse(item.tanggal);
+        if (!isNaN(t)) return t;
+      }
+      return 0;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str).replace(/[&<>"']/g, function (m) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m];
+      });
+    }
+
+    function formatTime(item) {
+      const ts = Number(item && (item.createdAt || item.id)) || 0;
+      if (!ts) return "";
+      const diff = Date.now() - ts;
+      const min = Math.floor(diff / 60000);
+      if (min < 1) return "Baru saja";
+      if (min < 60) return min + " mnt lalu";
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return hr + " jam lalu";
+      const day = Math.floor(hr / 24);
+      if (day < 7) return day + " hari lalu";
+      try { return new Date(ts).toLocaleDateString("id-ID", { day: "2-digit", month: "short" }); }
+      catch (e) { return ""; }
+    }
+
+    function setView(view) {
+      state.view = (view === "lost" || view === "found" || view === "returned" || view === "saved") ? view : "all";
+      const url = new URL(window.location.href);
+      if (state.view === "all") url.searchParams.delete("view"); else url.searchParams.set("view", state.view);
+      history.replaceState({}, "", url);
+      updateViewUI();
+      renderBarang();
+    }
+
+    function updateViewUI() {
+      const sectionTitle = document.getElementById("sectionTitle");
+      const sectionSubtitle = document.getElementById("sectionSubtitle");
+
+      document.querySelectorAll(".stat-tile").forEach(function (tile) {
+        const on = tile.dataset.view === state.view;
+        tile.classList.toggle("is-active", on);
+        tile.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      document.querySelectorAll("#homeChips .chip").forEach(function (chip) {
+        const on = chip.dataset.view ? chip.dataset.view === state.view : chip.classList.contains("active");
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      const savedToggle = document.getElementById("savedToggle");
+      if (savedToggle) {
+        const on = state.view === "saved";
+        savedToggle.classList.toggle("active", on);
+        savedToggle.setAttribute("aria-pressed", on ? "true" : "false");
+        const icon = savedToggle.querySelector("i");
+        if (icon) icon.className = (on ? "fa-solid" : "fa-regular") + " fa-bookmark";
+      }
+
+      if (state.view === "lost") {
+        sectionTitle.textContent = "Barang Hilang";
+        sectionSubtitle.textContent = "Masih menunggu ditemukan";
+      } else if (state.view === "found") {
+        sectionTitle.textContent = "Barang Ditemukan";
+        sectionSubtitle.textContent = "Menunggu diambil pemiliknya";
+      } else if (state.view === "returned") {
+        sectionTitle.textContent = "Sudah Dikembalikan";
+        sectionSubtitle.textContent = "Sudah kembali ke pemiliknya";
+      } else if (state.view === "saved") {
+        sectionTitle.textContent = "Tersimpan";
+        sectionSubtitle.textContent = "Laporan yang kamu tandai";
+      } else {
+        sectionTitle.textContent = "Semua Barang";
+        sectionSubtitle.textContent = "Laporan terbaru warga sekolah";
+      }
+    }
+
+    function populateCategoryOptions() {
+      const select = document.getElementById("filterKategori");
+      if (!select) return;
+      const current = state.category;
+      const categories = [];
+      (allItems || []).forEach(function (b) {
+        const cat = String(b.kategori || "Umum").trim();
+        if (cat && categories.indexOf(cat) === -1) categories.push(cat);
+      });
+      categories.sort(function (a, b) { return a.localeCompare(b, "id"); });
+      select.innerHTML = '<option value="">Semua kategori</option>' + categories.map(function (cat) {
+        return '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>';
+      }).join("");
+      if (current && categories.some(function (c) { return c.toLowerCase() === current.toLowerCase(); })) {
+        select.value = categories.find(function (c) { return c.toLowerCase() === current.toLowerCase(); });
+      }
+    }
+
+    function resetFilters() {
+      state.query = "";
+      state.category = "";
+      state.lokasi = "";
+      state.from = "";
+      state.to = "";
+      const search = document.getElementById("homeSearch");
+      if (search) search.value = "";
+      ["filterKategori", "filterLokasi", "filterDari", "filterSampai"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      renderBarang();
+    }
+
+    function bindFilters() {
+      const category = document.getElementById("filterKategori");
+      const lokasi = document.getElementById("filterLokasi");
+      const dari = document.getElementById("filterDari");
+      const sampai = document.getElementById("filterSampai");
+      const reset = document.getElementById("filterReset");
+      if (category) category.addEventListener("change", function () { state.category = this.value; renderBarang(); });
+      if (lokasi) {
+        let t = null;
+        lokasi.addEventListener("input", function () {
+          clearTimeout(t);
+          const val = this.value;
+          t = setTimeout(function () { state.lokasi = val; renderBarang(); }, 140);
+        });
+      }
+      if (dari) dari.addEventListener("change", function () { state.from = this.value; renderBarang(); });
+      if (sampai) sampai.addEventListener("change", function () { state.to = this.value; renderBarang(); });
+      if (reset) reset.addEventListener("click", resetFilters);
+    }
+
+    function renderBarang() {
+      const container = document.getElementById("containerBarang");
+      if (!container) return;
+
+      const itemsAll = (allItems || []).filter(function (b) { return !b.deleted; });
+      const lostItems = itemsAll.filter(isLostReport);
+      const foundItems = itemsAll.filter(isFoundReport);
+      const returnedItems = itemsAll.filter(isReturned);
+
+      document.getElementById("countLost").textContent = lostItems.length;
+      const foundCount = document.getElementById("countFound");
+      if (foundCount) foundCount.textContent = foundItems.length;
+      document.getElementById("countReturned").textContent = returnedItems.length;
+      document.getElementById("countTotal").textContent = itemsAll.length;
+
+      let items = itemsAll.slice();
+      if (state.view === "lost") items = lostItems;
+      if (state.view === "found") items = foundItems;
+      if (state.view === "returned") items = returnedItems;
+      if (state.view === "saved") {
+        items = items.filter(function (b) { return savedIds.has(String(b.id)); });
+      }
+
+      const q = state.query.trim().toLowerCase();
+      if (q) {
+        items = items.filter(function (b) {
+          const text = [b.nama, b.lokasi, b.kategori, b.deskripsi].join(" ").toLowerCase();
+          return text.includes(q);
+        });
+      }
+      if (state.category) {
+        items = items.filter(function (b) {
+          return String(b.kategori || "Umum").toLowerCase() === state.category.toLowerCase();
+        });
+      }
+      if (state.lokasi) {
+        const locations = state.lokasi.toLowerCase().split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        if (locations.length) {
+          items = items.filter(function (b) {
+            const loc = String(b.lokasi || "").toLowerCase();
+            return locations.some(function (part) { return loc.includes(part); });
+          });
+        }
+      }
+      const fromTs = state.from ? Date.parse(state.from + "T00:00:00") : NaN;
+      const toTs = state.to ? Date.parse(state.to + "T23:59:59.999") : NaN;
+      if (!isNaN(fromTs)) items = items.filter(function (b) { const t = reportTime(b); return t && t >= fromTs; });
+      if (!isNaN(toTs)) items = items.filter(function (b) { const t = reportTime(b); return t && t <= toTs; });
+
+      if (items.length === 0) {
+        const hasFilter = !!(q || state.category || state.lokasi || state.from || state.to);
+        const emptyTitle = hasFilter ? "Tidak ada hasil"
+          : state.view === "lost" ? "Belum ada barang hilang"
+          : state.view === "found" ? "Belum ada barang ditemukan"
+          : state.view === "returned" ? "Belum ada yang dikembalikan"
+          : state.view === "saved" ? "Belum ada yang disimpan"
+          : "Belum ada laporan";
+        const emptyDesc = hasFilter
+          ? "Coba kata kunci atau filter lain."
+          : state.view === "saved" ? "Tekan ikon penanda di kartu laporan untuk menyimpannya di sini."
+          : state.view === "returned" ? "Barang yang sudah kembali akan muncul di sini."
+          : "Laporan akan muncul setelah dikirim.";
+        const action = hasFilter
+          ? '<button type="button" class="tels-empty-action" id="emptyReset"><i class="fa-solid fa-rotate-left"></i> Reset filter</button>'
+          : '<a class="tels-empty-action" href="upload.html"><i class="fa-solid fa-plus"></i> Buat laporan</a>';
+        container.innerHTML =
+          '<div class="tels-empty">' +
+            '<div class="tels-empty-icon"><i class="fa-solid fa-box-open"></i></div>' +
+            '<h3>' + emptyTitle + '</h3>' +
+            '<p>' + emptyDesc + '</p>' +
+            action +
+          '</div>';
+        const reset = document.getElementById("emptyReset");
+        if (reset) reset.addEventListener("click", function () {
+          resetFilters();
+        });
+        return;
+      }
+
+      container.innerHTML = "";
+      items
+        .slice()
+        .sort(function (a, b) { return (Number(b.createdAt || b.id || 0) - Number(a.createdAt || a.id || 0)); })
+        .forEach(function (barang) {
+          const returned = isReturned(barang);
+          const badgeClass = returned ? "returned" : (barang.type === "found" ? "found" : "lost");
+          const badgeText = returned ? "Selesai" : (barang.type === "found" ? "Ditemukan" : "Hilang");
+          const img = escapeHtml(barang.gambar || "img-placeholder.svg");
+          const nama = escapeHtml(barang.nama || "Tanpa nama");
+          const lokasi = escapeHtml(barang.lokasi || "Lokasi belum diisi");
+          const kategori = escapeHtml(barang.kategori || "Umum");
+          const waktu = escapeHtml(formatTime(barang));
+          const isOwner = currentUserId && barang.userId && String(barang.userId) === String(currentUserId);
+          const canClaim = !returned && !barang.deleted && !isOwner;
+          const saved = savedIds.has(String(barang.id));
+
+          const card = document.createElement("article");
+          card.className = "item-card";
+          card.tabIndex = 0;
+          card.setAttribute("role", "link");
+          card.setAttribute("aria-label", nama + " di " + lokasi);
+          card.innerHTML =
+            '<div class="item-photo">' +
+              '<img src="' + img + '" alt="' + nama + '" loading="lazy" onerror="this.src=\'img-placeholder.svg\'">' +
+              '<span class="type-badge ' + badgeClass + '">' + badgeText + '</span>' +
+              '<button type="button" class="card-save-btn' + (saved ? ' saved' : '') + '" title="' + (saved ? 'Hapus dari tersimpan' : 'Simpan laporan') + '" aria-label="' + (saved ? 'Hapus dari tersimpan' : 'Simpan laporan') + '"><i class="' + (saved ? 'fa-solid' : 'fa-regular') + ' fa-bookmark" aria-hidden="true"></i></button>' +
+              (isOwner ? '<span class="card-owner-tag"><i class="fa-solid fa-user"></i> Laporanmu</span>' : '') +
+              (canClaim ? '<button type="button" class="card-claim-btn" title="Ajukan klaim barang ini"><i class="fa-solid fa-hand-holding-heart"></i> Klaim</button>' : '') +
+            '</div>' +
+            '<div class="item-info">' +
+              '<h4>' + nama + '</h4>' +
+              '<p><i class="fa-solid fa-location-dot"></i> ' + lokasi + '</p>' +
+              '<div class="item-meta">' +
+                '<span class="meta-cat"><i class="fa-solid fa-tag"></i> ' + kategori + '</span>' +
+                (waktu ? '<span>· ' + waktu + '</span>' : '') +
+              '</div>' +
+            '</div>';
+
+          const claimBtn = card.querySelector(".card-claim-btn");
+          if (claimBtn) {
+            claimBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (!currentUserId) {
+                TelsUI.toast("Silakan masuk dulu untuk mengajukan klaim.", "warn");
+                setTimeout(function () { window.location.href = "login.html"; }, 700);
+                return;
+              }
+              window.location.href = "detail.html?id=" + encodeURIComponent(barang.id) + "&claim=1";
+            });
+          }
+
+          const saveBtn = card.querySelector(".card-save-btn");
+          if (saveBtn) {
+            saveBtn.addEventListener("click", async function (e) {
+              e.stopPropagation();
+              if (!currentUserId) {
+                TelsUI.toast("Masuk dulu untuk menyimpan laporan.", "warn");
+                setTimeout(function () { window.location.href = "login.html"; }, 700);
+                return;
+              }
+              saveBtn.disabled = true;
+              const wasSaved = savedIds.has(String(barang.id));
+              try {
+                if (wasSaved) await TelsApi.bookmarks.remove(barang.id);
+                else await TelsApi.bookmarks.add(barang.id);
+                if (wasSaved) savedIds.delete(String(barang.id)); else savedIds.add(String(barang.id));
+                const now = !wasSaved;
+                saveBtn.classList.toggle("saved", now);
+                saveBtn.querySelector("i").className = (now ? "fa-solid" : "fa-regular") + " fa-bookmark";
+                saveBtn.title = now ? "Hapus dari tersimpan" : "Simpan laporan";
+                saveBtn.setAttribute("aria-label", saveBtn.title);
+                TelsUI.toast(now ? "Laporan disimpan." : "Dihapus dari tersimpan.", "success");
+                if (state.view === "saved") renderBarang();
+              } catch (err) {
+                TelsUI.toast(err.message || "Gagal menyimpan laporan.", "error");
+              } finally {
+                saveBtn.disabled = false;
+              }
+            });
+          }
+
+          function openDetail() {
+            localStorage.setItem("selectedBarangId", barang.id);
+            window.location.href = "detail.html?id=" + encodeURIComponent(barang.id);
+          }
+          card.addEventListener("click", openDetail);
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(); }
+          });
+          container.appendChild(card);
+        });
+    }
+
+    async function loadItems() {
+      try {
+        const res = await TelsApi.items.list();
+        allItems = (res && res.items) ? res.items : [];
+        populateCategoryOptions();
+      } catch (e) {
+        allItems = [];
+        const container = document.getElementById("containerBarang");
+        if (container) {
+          container.innerHTML =
+            '<div class="tels-empty">' +
+              '<div class="tels-empty-icon" style="background:#fef2f2;color:#dc2626"><i class="fa-solid fa-triangle-exclamation"></i></div>' +
+              '<h3>Gagal memuat data</h3>' +
+              '<p>' + escapeHtml(e.message || "Pastikan server findTels berjalan.") + '</p>' +
+              '<button type="button" class="tels-empty-action" id="retryLoad"><i class="fa-solid fa-rotate"></i> Coba lagi</button>' +
+            '</div>';
+          const retry = document.getElementById("retryLoad");
+          if (retry) retry.addEventListener("click", loadItems);
+        }
+        document.getElementById("countLost").textContent = "0";
+        const foundCountOnError = document.getElementById("countFound");
+        if (foundCountOnError) foundCountOnError.textContent = "0";
+        document.getElementById("countReturned").textContent = "0";
+        document.getElementById("countTotal").textContent = "0";
+        return;
+      }
+      renderBarang();
+    }
+
+    async function loadChatBadge() {
+      const badge = document.getElementById("homeChatBadge");
+      const sideBadge = document.querySelector("[data-chat-badge]");
+      if (!currentUserId) return;
+      try {
+        const res = await TelsApi.claims.list();
+        const unread = ((res && res.claims) || []).reduce(function (n, c) { return n + (Number(c.unread) || 0); }, 0);
+        if (badge) { badge.hidden = unread === 0; badge.textContent = unread > 9 ? "9+" : String(unread); }
+        if (sideBadge) { sideBadge.hidden = unread === 0; sideBadge.textContent = unread > 9 ? "9+" : String(unread); }
+      } catch (e) {
+        if (badge) badge.hidden = true;
+        if (sideBadge) sideBadge.hidden = true;
+      }
+    }
+
+    async function loadBookmarks() {
+      if (!currentUserId) { savedIds = new Set(); return; }
+      try {
+        const res = await TelsApi.bookmarks.list();
+        savedIds = new Set(((res && res.items) || []).map(function (b) { return String(b.id); }));
+      } catch (e) { /* biarkan daftar tersimpan kosong bila gagal */ }
+      renderBarang();
+    }
+
+    function applyGreeting(me) {
+      const greet = document.getElementById("homeGreeting");
+      const sub = document.getElementById("homeSubGreeting");
+      if (!me) return;
+      const firstName = String(me.name || "").trim().split(/\s+/)[0];
+      if (greet) greet.textContent = firstName ? ("Halo, " + firstName + "!") : "Halo!";
+      if (sub) sub.textContent = "Laporan barang hilang dan temuan sekolah.";
+    }
+
+    function initHomeInteractions() {
+      const me = (window.TelsAuth && TelsAuth.getCurrentUser) ? TelsAuth.getCurrentUser() : null;
+      currentUserId = me && me.id ? me.id : null;
+      applyGreeting(me);
+
+      const params = new URLSearchParams(window.location.search);
+      const v = params.get("view");
+      if (v === "lost" || v === "found" || v === "returned" || v === "saved") state.view = v;
+      bindFilters();
+
+      document.querySelectorAll(".stat-tile").forEach(function (btn) {
+        btn.addEventListener("click", function () { setView(btn.dataset.view || "all"); });
+      });
+
+      const filterToggle = document.getElementById("filterToggle");
+      const filtersPanel = document.getElementById("homeFilters");
+      if (filterToggle && filtersPanel) {
+        filterToggle.addEventListener("click", function () {
+          const willOpen = filtersPanel.hasAttribute("hidden");
+          if (willOpen) filtersPanel.removeAttribute("hidden");
+          else filtersPanel.setAttribute("hidden", "");
+          filterToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        });
+      }
+
+      const savedToggle = document.getElementById("savedToggle");
+      if (savedToggle) {
+        savedToggle.addEventListener("click", function () {
+          setView(state.view === "saved" ? "all" : "saved");
+        });
+      }
+
+      const searchInput = document.getElementById("homeSearch");
+      if (searchInput) {
+        let t = null;
+        searchInput.addEventListener("input", function () {
+          clearTimeout(t);
+          const val = searchInput.value || "";
+          t = setTimeout(function () { state.query = val; renderBarang(); }, 120);
+        });
+        searchInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const q = searchInput.value.trim();
+            const searchParams = new URLSearchParams();
+            if (q) searchParams.set("q", q);
+            if (state.view !== "all") searchParams.set("filter", state.view);
+            const query = searchParams.toString();
+            window.location.href = "search.html" + (query ? ("?" + query) : "");
+          }
+        });
+      }
+
+      updateViewUI();
+      loadItems();
+      loadBookmarks();
+      loadChatBadge();
+    }
+
+    function refreshHome() { loadItems(); loadBookmarks(); loadChatBadge(); }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refreshHome();
+    });
+    window.addEventListener("focus", refreshHome);
+    document.addEventListener("tels:items-changed", refreshHome);
+    document.addEventListener("tels:claims-changed", refreshHome);
+    document.addEventListener("DOMContentLoaded", initHomeInteractions);
+  </script>
+</body>
+</html>

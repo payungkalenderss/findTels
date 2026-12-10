@@ -1,0 +1,764 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #1167e8;
+    --blue-dark: #0758cf;
+    --blue-light: #eaf4ff;
+
+    --green: #116d76;
+    --green-light: #e8f7f6;
+
+    --text: #17233c;
+    --muted: #7d8999;
+
+    --border: #e5ebf2;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #dcecff;
+    color: var(--text);
+}
+
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.detail-container {
+
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+
+    margin: auto;
+
+    background: white;
+
+    padding-bottom: 30px;
+
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.detail-header {
+
+    height: 64px;
+
+    display: grid;
+
+    grid-template-columns: 42px 1fr 42px;
+
+    align-items: center;
+
+    padding: 0 17px;
+
+    border-bottom: 1px solid #edf0f4;
+
+}
+
+
+.detail-header h1 {
+
+    text-align: center;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.back-btn,
+.share-btn {
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+
+    background: transparent;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+}
+
+
+.share-btn {
+
+    justify-self: end;
+
+    cursor: pointer;
+
+}
+
+
+.detail-header-actions {
+
+    justify-self: end;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 2px;
+
+}
+
+
+#bookmarkBtn.is-saved {
+
+    color: #2563eb;
+
+}
+
+
+#bookmarkBtn.is-saved i {
+
+    font-weight: 900;
+
+}
+
+
+/* =====================================
+   IMAGE
+===================================== */
+
+.detail-image {
+
+    width: 100%;
+
+    height: 285px;
+
+    background: #eef2f6;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.detail-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+.detail-status {
+
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    padding: 6px 10px;
+
+    border-radius: 8px;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+
+.detail-status.found {
+
+    background: var(--green-light);
+
+    color: var(--green);
+
+}
+
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.detail-content {
+
+    padding: 20px 20px 30px;
+
+}
+
+
+/* =====================================
+   TITLE
+===================================== */
+
+.category {
+
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 6px;
+
+    background: var(--blue-light);
+
+    color: var(--blue);
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+}
+
+
+.title-area h2 {
+
+    margin-top: 8px;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+}
+
+
+/* =====================================
+   INFO
+===================================== */
+
+.info-list {
+
+    margin-top: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+}
+
+
+.info-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.info-icon {
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+
+    background: #f0f5fa;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #66778c;
+
+    font-size: 14px;
+
+}
+
+
+.info-row span {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+}
+
+
+.info-row strong {
+
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+.description {
+
+    margin-top: 24px;
+
+}
+
+
+.description h3 {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.description p {
+
+    margin-top: 7px;
+
+    color: #68778a;
+
+    font-size: 9px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================
+   DIVIDER
+===================================== */
+
+.divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: var(--border);
+
+    margin: 22px 0;
+
+}
+
+
+/* =====================================
+   CLAIM
+===================================== */
+
+.claim-title {
+
+    display: flex;
+
+    gap: 11px;
+
+    align-items: center;
+
+}
+
+
+.claim-icon {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 12px;
+
+    background: var(--blue-light);
+
+    color: var(--blue);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+.claim-title h3 {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.claim-title p {
+
+    margin-top: 3px;
+
+    font-size: 8px;
+
+    color: var(--muted);
+
+}
+
+
+.claim-btn {
+
+    width: 100%;
+
+    height: 46px;
+
+    margin-top: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--blue);
+
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px rgba(17,103,232,.22);
+
+}
+
+
+.claim-btn:hover {
+
+    background: var(--blue-dark);
+
+}
+
+
+/* =====================================
+   MODAL
+===================================== */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15, 28, 48, .45);
+
+    display: none;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    z-index: 100;
+
+}
+
+
+.modal.show {
+
+    display: flex;
+
+}
+
+
+.modal-box {
+
+    width: 100%;
+    max-width: 430px;
+
+    background: white;
+
+    border-radius: 24px 24px 0 0;
+
+    padding: 25px 20px 30px;
+
+    position: relative;
+
+    animation: slideUp .25s ease;
+
+}
+
+
+@keyframes slideUp {
+
+    from {
+
+        transform: translateY(100%);
+
+    }
+
+    to {
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+.close-modal {
+
+    position: absolute;
+
+    top: 14px;
+    right: 17px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f1f4f7;
+
+    color: #67758a;
+
+    cursor: pointer;
+
+}
+
+
+.modal-icon {
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 14px;
+
+    background: var(--blue-light);
+
+    color: var(--blue);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+
+}
+
+
+.modal-box h2 {
+
+    margin-top: 14px;
+
+    font-size: 17px;
+
+}
+
+
+.modal-box > p {
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    line-height: 1.6;
+
+}
+
+
+.modal-box textarea {
+
+    width: 100%;
+
+    height: 100px;
+
+    resize: none;
+
+    margin-top: 15px;
+
+    padding: 11px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    outline: none;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 9px;
+
+}
+
+
+.confirm-claim {
+
+    width: 100%;
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    margin-top: 11px;
+
+    background: var(--blue);
+
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================
+   DESKTOP
+===================================== */
+
+@media (min-width: 700px) {
+
+    body {
+        padding: 30px 0;
+    }
+
+    .detail-container {
+
+        border-radius: 28px;
+
+        box-shadow:
+            0 20px 70px rgba(30,80,140,.18);
+
+    }
+
+    .modal {
+
+        align-items: center;
+
+    }
+
+    .modal-box {
+
+        border-radius: 24px;
+
+    }
+
+}
+
+@media (max-width: 380px) {
+    .detail-image { height: 220px; }
+    .detail-content { padding: 16px 14px 24px; }
+    .title-area h2 { font-size: 18px; }
+    .info-row strong { font-size: 12px; }
+    .info-row span, .description p, .claim-title p { font-size: 11px; }
+    .claim-btn, .confirm-claim { font-size: 13px; }
+    .modal-box textarea { font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  body { background: #f5f7fa; padding:24px 0; }
+  .detail-container { max-width: 1100px; min-height:auto; border-radius:24px; box-shadow:0 10px 40px rgba(15,23,42,.08); padding-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; grid-template-areas: "header header" "image content"; overflow:hidden; }
+  .detail-header { grid-area: header; height:72px; padding:0 24px; }
+  .detail-header h1 { font-size:18px; }
+  .detail-image { grid-area: image; height:100%; min-height:520px; }
+  .detail-content { grid-area: content; padding:24px 28px 30px; }
+  .title-area h2 { font-size:28px; }
+  .info-row strong { font-size:14px; }
+  .info-row span { font-size:11px; }
+  .description h3 { font-size:16px; }
+  .description p { font-size:13px; line-height:1.8; }
+  .claim-btn, .action-btn, .confirm-claim { font-size:13px; height:46px; }
+  .modal-box input, .modal-box select, .modal-box textarea { font-size:13px; }
+}
+
+/* =====================================
+   PENYEMPURNAAN TAMPILAN DETAIL
+   ===================================== */
+
+/* Foto barang tidak lagi memenuhi seluruh layar */
+.detail-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 340px;
+    background: #eef2f7;
+    border-bottom: 1px solid #eef2f7;
+}
+.detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.detail-image.is-empty img { opacity: 0; }
+.detail-image img[src=""], .detail-image img:not([src]) { visibility: hidden; }
+
+/* Ukuran teks yang nyaman dibaca di HP */
+.category { font-size: 10px; padding: 5px 9px; border-radius: 999px; }
+.title-area h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
+.small-note { font-size: 11px; }
+.info-row span { font-size: 10.5px; }
+.info-row strong { font-size: 12.5px; }
+.description h3 { font-size: 14px; }
+.description p { font-size: 12px; line-height: 1.75; }
+.claim-title h3 { font-size: 13px; }
+.claim-title p { font-size: 11px; line-height: 1.6; }
+.detail-status { font-size: 10px; padding: 7px 11px; border-radius: 999px; }
+
+/* Modal lebih nyaman di HP (font 16px mencegah auto-zoom) */
+.modal-box textarea, .modal-box input, .modal-box select { font-size: 16px; }
+.modal-box > p { font-size: 11.5px; }
+.modal-box label { font-size: 10.5px; }
+.modal-box h2 { font-size: 19px; }
+.confirm-claim { height: 48px; font-size: 13px; }
+
+@media (min-width: 1024px) {
+    .detail-container {
+        max-width: 1160px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: start;
+    }
+    .detail-image {
+        position: sticky;
+        top: 24px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-height: 540px;
+        min-height: 0;
+        margin: 16px 0 16px 20px;
+        border-radius: 20px;
+        border: 1px solid #e6ecf4;
+        overflow: hidden;
+    }
+    .detail-image img { object-fit: contain; background: #f1f5f9; }
+    .detail-content { padding: 26px 30px 34px; }
+    .detail-status { top: 14px; left: 14px; }
+    .title-area h2 { font-size: 29px; }
+    .category { font-size: 11px; }
+}

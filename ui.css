@@ -1,0 +1,315 @@
+/* =========================================================
+   ui.css — lapisan desain bersama findTels
+   Token warna, komponen kecil (toast, dialog, empty state),
+   dan penyempurnaan konsistensi antar halaman.
+   Dimuat setelah CSS tiap halaman.
+   ========================================================= */
+
+:root {
+  --tels-brand: #2563eb;
+  --tels-brand-600: #1d4ed8;
+  --tels-brand-700: #1e40af;
+  --tels-brand-050: #eff6ff;
+  --tels-brand-100: #dbeafe;
+  --tels-brand-200: #bfdbfe;
+
+  --tels-ink: #27313a;
+  --tels-ink-soft: #3d4854;
+  --tels-muted: #67717b;
+  --tels-muted-soft: #97a0aa;
+
+  --tels-line: #e6e6df;
+  --tels-line-soft: #f0efe9;
+  --tels-surface: #fffdf9;
+  --tels-bg: #f4f3ee;
+
+  --tels-ok: #059669;
+  --tels-ok-050: #ecfdf5;
+  --tels-warn: #b45309;
+  --tels-warn-050: #fffbeb;
+  --tels-danger: #dc2626;
+  --tels-danger-050: #fef2f2;
+
+  --tels-radius-sm: 10px;
+  --tels-radius: 14px;
+  --tels-radius-lg: 20px;
+  --tels-radius-pill: 999px;
+
+  --tels-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 2px 8px rgba(15, 23, 42, .04);
+  --tels-shadow: 0 6px 20px rgba(15, 23, 42, .07);
+  --tels-shadow-lg: 0 18px 50px rgba(15, 23, 42, .16);
+
+  --tels-font: 'Poppins', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Fokus keyboard yang jelas & konsisten */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .35);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Scrollbar halus untuk area yang bisa digulir */
+.tels-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.tels-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.tels-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+.tels-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* Transisi masuk halaman (halus, tidak mengganggu) */
+@keyframes telsFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tels-anim-in { animation: telsFadeUp .35s ease both; }
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+.tels-toast-stack {
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 28px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .tels-toast-stack { left: auto; right: 24px; bottom: 24px; transform: none; }
+}
+
+.tels-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--tels-radius);
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--tels-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  box-shadow: var(--tels-shadow-lg);
+  animation: telsToastIn .25s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.tels-toast.is-out { animation: telsToastOut .2s ease forwards; }
+.tels-toast i {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 13px;
+}
+.tels-toast.success { background: #065f46; }
+.tels-toast.error { background: #991b1b; }
+.tels-toast.info { background: #1e3a8a; }
+.tels-toast.warn { background: #92400e; }
+
+@keyframes telsToastIn {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes telsToastOut {
+  to { opacity: 0; transform: translateY(8px) scale(.98); }
+}
+
+/* =========================================================
+   DIALOG KONFIRMASI
+   ========================================================= */
+.tels-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, .5);
+  backdrop-filter: blur(3px);
+  font-family: var(--tels-font);
+  animation: telsDialogFade .18s ease both;
+}
+.tels-dialog-card {
+  width: min(380px, 100%);
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px 22px 18px;
+  box-shadow: var(--tels-shadow-lg);
+  animation: telsDialogPop .24s cubic-bezier(.2, .9, .3, 1.15) both;
+  text-align: left;
+}
+.tels-dialog-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  margin-bottom: 12px;
+  background: var(--tels-brand-050);
+  color: var(--tels-brand);
+}
+.tels-dialog-icon.danger { background: var(--tels-danger-050); color: var(--tels-danger); }
+.tels-dialog-icon.warn { background: var(--tels-warn-050); color: #b45309; }
+.tels-dialog-card h3 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--tels-ink);
+}
+.tels-dialog-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--tels-muted);
+}
+.tels-dialog-card p.tels-dialog-multiline { white-space: pre-line; }
+.tels-dialog-input { margin-top: 14px; }
+.tels-dialog-field {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid var(--tels-line);
+  border-radius: 11px;
+  font-family: var(--tels-font);
+  font-size: 16px;
+  color: var(--tels-ink);
+  outline: none;
+  resize: vertical;
+  transition: border-color .15s, box-shadow .15s;
+}
+.tels-dialog-field:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+}
+
+.tels-dialog-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}.tels-dialog-actions button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 11px;
+  font-family: var(--tels-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--tels-line);
+  background: #fff;
+  color: var(--tels-ink-soft);
+  transition: .15s;
+}
+.tels-dialog-actions button:hover { background: #f8fafc; }
+.tels-dialog-actions .is-primary {
+  background: var(--tels-brand);
+  border-color: var(--tels-brand);
+  color: #fff;
+}
+.tels-dialog-actions .is-primary:hover { background: var(--tels-brand-600); }
+.tels-dialog-actions .is-danger {
+  background: var(--tels-danger);
+  border-color: var(--tels-danger);
+  color: #fff;
+}
+.tels-dialog-actions .is-danger:hover { background: #b91c1c; }
+
+@keyframes telsDialogFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes telsDialogPop {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =========================================================
+   EMPTY STATE BERSAMA
+   ========================================================= */
+.tels-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 20px;
+  color: var(--tels-muted);
+}
+.tels-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: var(--tels-brand-050);
+  color: var(--tels-brand);
+  margin-bottom: 12px;
+  border: 1px solid var(--tels-brand-100);
+}
+.tels-empty h3 {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--tels-ink);
+}
+.tels-empty p {
+  margin: 0;
+  max-width: 320px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--tels-muted);
+}
+.tels-empty .tels-empty-action {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: var(--tels-radius-sm);
+  background: var(--tels-brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================================================
+   SKELETON LOADING
+   ========================================================= */
+.tels-skeleton {
+  border-radius: var(--tels-radius);
+  background: linear-gradient(100deg, #eef2f7 30%, #f8fafc 50%, #eef2f7 70%);
+  background-size: 220% 100%;
+  animation: telsShimmer 1.25s linear infinite;
+}
+@keyframes telsShimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+/* Hormati preferensi kurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  .tels-anim-in,
+  .tels-toast,
+  .tels-dialog,
+  .tels-dialog-card,
+  .tels-skeleton { animation: none !important; }
+}

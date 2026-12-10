@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2563eb">
+    <title>Cari Barang - findTels</title>
+    <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="desktop-full.css">
+    <link rel="stylesheet" href="notif-badge.css">
+    <link rel="stylesheet" href="ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+
+<body>
+
+<aside class="desktop-sidebar">
+  <div class="sb-brand"><div class="sb-logo"><img src="img/logo-telesandi.png" alt="Logo findTels"></div><div><div class="sb-title">find<span>Tels</span></div><div class="sb-sub">SMK Telesandi Bekasi</div></div></div>
+  <nav class="sb-nav">
+    <a href="home.html" class="sb-link"><i class="fa-solid fa-house"></i> Beranda</a>
+    <a href="search.html" class="sb-link active"><i class="fa-solid fa-magnifying-glass"></i> Cari Barang</a>
+    <a href="upload.html" class="sb-link primary"><i class="fa-solid fa-plus"></i> Laporkan Barang Hilang</a>
+    <a href="notifikasi.html" class="sb-link"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span> Notifikasi</a>
+    <a href="chat.html" class="sb-link"><span class="chat-link-wrap"><i class="fa-solid fa-comments"></i><span class="chat-badge" data-chat-badge hidden>0</span></span> Pesan &amp; Klaim</a>
+    <a href="profile.html" class="sb-link"><i class="fa-solid fa-user"></i> Profil</a>
+    <a href="sampah.html" class="sb-link"><i class="fa-solid fa-trash-can"></i> Sampah</a>
+  </nav>
+  <div class="sb-footer"><div>Cari laporan.</div></div>
+</aside>
+
+<div class="search-container">
+
+    <!-- HEADER -->
+    <header class="search-header">
+        <a href="home.html" class="back-btn" aria-label="Kembali ke beranda">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="header-copy">
+            <h1>Cari Barang</h1>
+            <p>Temukan laporan barang hilang &amp; temuan</p>
+        </div>
+        <div></div>
+    </header>
+
+    <!-- SEARCH -->
+    <section class="search-area">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari nama, lokasi, atau kategori..."
+                autocomplete="off"
+                aria-label="Kata kunci pencarian"
+            >
+            <button type="button" id="clearBtn" class="clear-btn" aria-label="Hapus pencarian">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- FILTER -->
+    <section class="filter-section" aria-label="Filter status">
+        <button class="filter active" data-filter="all" type="button"><i class="fa-solid fa-border-all"></i> Semua</button>
+        <button class="filter" data-filter="lost" type="button"><i class="fa-solid fa-box-archive"></i> Hilang</button>
+        <button class="filter" data-filter="found" type="button"><i class="fa-solid fa-hand-holding-heart"></i> Ditemukan</button>
+        <button class="filter" data-filter="returned" type="button"><i class="fa-solid fa-circle-check"></i> Selesai</button>
+        <span class="filter-divider" aria-hidden="true"></span>
+        <div id="categoryFilters" class="category-filters" role="group" aria-label="Filter kategori"></div>
+    </section>
+
+    <!-- HASIL -->
+    <section class="result-section">
+
+        <div class="result-header">
+            <div>
+                <h2 id="resultTitle">Semua Barang</h2>
+                <p id="resultSubtitle" class="result-subtitle">Semua laporan barang terbaru</p>
+            </div>
+            <div class="result-tools">
+                <span id="resultCount" class="result-count">0 barang</span>
+                <label class="sort-wrap" title="Urutkan hasil">
+                    <i class="fa-solid fa-arrow-down-wide-short"></i>
+                    <select id="sortSelect" aria-label="Urutkan hasil">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="name">Nama A-Z</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+
+        <div id="itemList" class="item-list"></div>
+
+        <!-- TIDAK ADA HASIL -->
+        <div id="emptyState" class="empty-state">
+            <div class="empty-icon"><i class="fa-solid fa-box-open"></i></div>
+            <h3 id="emptyTitle">Barang tidak ditemukan</h3>
+            <p id="emptyDesc">Coba gunakan kata pencarian atau filter lain.</p>
+            <button type="button" class="empty-reset" id="emptyReset" hidden>
+                <i class="fa-solid fa-rotate-left"></i> Reset pencarian
+            </button>
+        </div>
+
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="search.html" class="nav-item active"><i class="fa-solid fa-magnifying-glass"></i><span>Cari</span></a>
+        <a href="upload.html" class="nav-plus" aria-label="Laporkan barang"><i class="fa-solid fa-plus"></i></a>
+        <a href="notifikasi.html" class="nav-item"><span class="bell-wrap"><i class="fa-regular fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span><span>Notifikasi</span></a>
+        <a href="profile.html" class="nav-item"><i class="fa-regular fa-user"></i><span>Profil</span></a>
+    </nav>
+
+</div>
+
+<script src="api.js"></script>
+<script src="auth.js"></script>
+<script src="notif-badge.js"></script>
+<script src="ui.js"></script>
+<script src="browser-notify.js"></script>
+<script src="search.js"></script>
+
+</body>
+</html>

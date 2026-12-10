@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+    <title>Pesan &amp; Klaim - findTels</title>
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="desktop-full.css">
+    <link rel="stylesheet" href="notif-badge.css">
+<link rel="stylesheet" href="ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+
+<body>
+
+<aside class="desktop-sidebar">
+  <div class="sb-brand"><div class="sb-logo"><img src="img/logo-telesandi.png" alt="Logo findTels"></div><div><div class="sb-title">find<span>Tels</span></div><div class="sb-sub">SMK Telesandi Bekasi</div></div></div>
+  <nav class="sb-nav">
+    <a href="home.html" class="sb-link"><i class="fa-solid fa-house"></i> Beranda</a>
+    <a href="search.html" class="sb-link"><i class="fa-solid fa-magnifying-glass"></i> Cari Barang</a>
+    <a href="upload.html" class="sb-link primary"><i class="fa-solid fa-plus"></i> Laporkan Barang Hilang</a>
+    <a href="notifikasi.html" class="sb-link"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span> Notifikasi</a>
+    <a href="chat.html" class="sb-link active"><span class="chat-link-wrap"><i class="fa-solid fa-comments"></i><span class="chat-badge" data-chat-badge hidden>0</span></span> Pesan &amp; Klaim</a>
+    <a href="profile.html" class="sb-link"><i class="fa-solid fa-user"></i> Profil</a>
+    <a href="sampah.html" class="sb-link"><i class="fa-solid fa-trash-can"></i> Sampah</a>
+  </nav>
+  <div class="sb-footer"><div>Percakapan klaim.</div></div>
+</aside>
+
+<div class="chat-app">
+  <header class="chat-header">
+    <a href="home.html" class="chat-back" title="Kembali ke beranda"><i class="fa-solid fa-arrow-left"></i></a>
+    <div class="chat-header-text">
+      <h1>Pesan &amp; Klaim</h1>
+      <p>Pastikan ciri-ciri barang lewat percakapan sebelum menyerahkan barang.</p>
+    </div>
+    <a href="notifikasi.html" class="chat-notif" title="Notifikasi"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span></a>
+  </header>
+
+  <div class="chat-shell">
+    <!-- DAFTAR PERCAKAPAN -->
+    <section class="chat-list-pane" id="chatListPane">
+      <div class="cl-head">
+        <div>
+          <h2>Percakapan</h2>
+          <span id="claimCount">0 percakapan</span>
+        </div>
+        <div class="cl-live" title="Diperbarui otomatis"><i class="fa-solid fa-circle"></i> Live</div>
+      </div>
+      <div class="cl-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="claimSearch" placeholder="Cari barang atau nama...">
+      </div>
+      <div class="cl-list" id="claimList"></div>
+      <div class="cl-empty" id="claimListEmpty" hidden>
+        <i class="fa-regular fa-comments"></i>
+        <h3>Belum ada percakapan</h3>
+        <p>Ajukan klaim dari halaman detail barang. Setelah itu percakapan dengan pelapor akan muncul di sini.</p>
+        <a href="home.html" class="cl-cta"><i class="fa-solid fa-box-open"></i> Lihat barang di beranda</a>
+      </div>
+    </section>
+
+    <!-- RUANG PERCAKAPAN -->
+    <section class="chat-thread-pane" id="chatThreadPane">
+      <div class="thread-empty" id="threadEmpty">
+        <div class="te-icon"><i class="fa-solid fa-comments"></i></div>
+        <h3>Pilih percakapan</h3>
+        <p>Semua klaim barang dan pesan verifikasi dengan pelapor ada di sini.</p>
+      </div>
+
+      <div class="thread-view" id="threadView" hidden>
+        <header class="thread-head">
+          <button class="thread-back" id="threadBack" type="button" title="Kembali ke daftar"><i class="fa-solid fa-arrow-left"></i></button>
+          <div class="thread-avatar" id="threadAvatar"><i class="fa-solid fa-user"></i></div>
+          <div class="thread-title">
+            <h2 id="threadName">Percakapan</h2>
+            <p id="threadSub">-</p>
+          </div>
+          <span class="claim-status" id="threadStatus">Menunggu</span>
+        </header>
+
+        <div class="thread-item" id="threadItem">
+          <div class="ti-icon"><i class="fa-solid fa-box"></i></div>
+          <div class="ti-body">
+            <strong id="threadItemName">Barang</strong>
+            <span id="threadItemMeta">-</span>
+          </div>
+          <div class="ti-actions">
+            <a class="ti-link" id="threadItemLink" href="#"><i class="fa-solid fa-eye"></i> Lihat Barang</a>
+            <button class="ti-btn approve" id="btnApproveClaim" type="button" hidden><i class="fa-solid fa-check"></i> Setujui</button>
+            <button class="ti-btn reject" id="btnRejectClaim" type="button" hidden><i class="fa-solid fa-xmark"></i> Tolak</button>
+          </div>
+        </div>
+
+        <div class="thread-messages" id="messageList"></div>
+
+        <form class="chat-composer" id="composer" autocomplete="off">
+          <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Tulis pesan untuk memastikan ciri-ciri barang..."></textarea>
+          <button type="submit" id="sendBtn" title="Kirim pesan"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <p class="composer-note" id="composerNote"><i class="fa-solid fa-shield-halved"></i> Jangan kirim uang atau data pribadi sensitif. Verifikasi barang secara langsung di sekolah.</p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="search.html" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i><span>Cari</span></a>
+    <a href="upload.html" class="nav-plus"><i class="fa-solid fa-plus"></i></a>
+    <a href="notifikasi.html" class="nav-item"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span><span>Notif</span></a>
+    <a href="profile.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Profil</span></a>
+  </nav>
+</div>
+
+<script src="api.js"></script>
+<script src="auth.js"></script>
+<script src="notif-badge.js"></script>
+<script src="ui.js"></script>
+<script src="browser-notify.js"></script>
+<script src="chat.js"></script>
+
+</body>
+
+</html>

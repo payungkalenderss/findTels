@@ -1,0 +1,23 @@
+# Dependency
+node_modules/
+
+# Data lokal & konfigurasi rahasia
+backend/data/
+backend/.env
+.env
+
+# Build / cache
+dist/
+build/
+.cache/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log
+*.log
+npm-debug.log*

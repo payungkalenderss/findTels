@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <title>findTels — Lost &amp; Found SMK Telesandi</title>
+    <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --brand: #2563eb;
+            --brand-dark: #1d4ed8;
+            --brand-soft: #dbeafe;
+            --ink: #0f172a;
+            --muted: #64748b;
+        }
+
+        html, body { height: 100%; overflow: hidden; }
+
+        body {
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background: #1e40af;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ornamen lembut di latar — fixed agar tidak menambah area gulir */
+        body::before,
+        body::after {
+            content: none;
+        }
+
+        .splash {
+            position: relative;
+            z-index: 1;
+            width: min(420px, 100%);
+            text-align: center;
+            animation: splashIn .6s cubic-bezier(.2,.8,.3,1) both;
+        }
+
+        @keyframes splashIn {
+            from { opacity: 0; transform: translateY(16px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .brand-mark {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 22px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .wordmark {
+            font-size: clamp(34px, 10vw, 46px);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            line-height: 1.05;
+            text-shadow: 0 8px 30px rgba(2,6,23,.28);
+        }
+        .wordmark span { color: #bfdbfe; }
+
+        .descriptor {
+            margin-top: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.82);
+        }
+
+        .tagline {
+            margin: 16px auto 0;
+            max-width: 300px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.78);
+        }
+
+        .divider {
+            width: 160px;
+            height: 4px;
+            margin: 30px auto 12px;
+            border-radius: 99px;
+            background: rgba(255,255,255,.18);
+            overflow: hidden;
+        }
+        .divider span {
+            display: block;
+            width: 45%;
+            height: 100%;
+            border-radius: 99px;
+            background: #fff;
+            animation: slide 1.2s ease-in-out infinite;
+        }
+        @keyframes slide {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(320%); }
+        }
+
+        .loading-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255,255,255,.72);
+            letter-spacing: .02em;
+        }
+
+        .skip-btn {
+            margin-top: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.4);
+            background: rgba(255,255,255,.12);
+            color: #fff;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .skip-btn:hover { background: rgba(255,255,255,.22); }
+
+        .footer-note {
+            position: fixed;
+            left: 0; right: 0; bottom: 20px;
+            text-align: center;
+            font-size: 10.5px;
+            letter-spacing: .06em;
+            color: rgba(255,255,255,.5);
+        }
+
+        @media (max-width: 380px) {
+            .brand-mark { width: 96px; height: 96px; border-radius: 26px; }
+            .tagline { font-size: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .splash, .divider span { animation: none !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+<body>
+    <main class="splash" aria-label="findTels">
+        <div class="brand-mark">
+            <img src="img/logo-telesandi.png" alt="Logo SMK Telekomunikasi Telesandi Bekasi">
+        </div>
+
+        <h1 class="wordmark">find<span>Tels</span></h1>
+        <p class="descriptor">Lost &amp; Found SMK Telesandi</p>
+        <p class="tagline">Lapor &amp; cari barang di sekolah.</p>
+
+        <div class="divider" aria-hidden="true"><span></span></div>
+        <p class="loading-text" id="loadingText">Menyiapkan halaman...</p>
+
+        <button type="button" class="skip-btn" id="skipBtn">
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Lanjut sekarang
+        </button>
+
+        <p class="footer-note">Barang Hilang Tels · SMK Telekomunikasi Telesandi Bekasi</p>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        (function () {
+            var target = "login.html";
+            var session = null;
+            try {
+                session = (window.TelsAuth && TelsAuth.getSession) ? TelsAuth.getSession() : null;
+            } catch (e) { session = null; }
+
+            if (session && session.token) {
+                target = "home.html";
+                var label = document.getElementById("loadingText");
+                if (label) label.textContent = "Selamat datang kembali. Membuka beranda...";
+            }
+
+            var moved = false;
+            function go() {
+                if (moved) return;
+                moved = true;
+                window.location.replace(target);
+            }
+
+            var skip = document.getElementById("skipBtn");
+            if (skip) skip.addEventListener("click", go);
+
+            // Splash singkat: cukup untuk terasa halus, tidak menahan pengguna.
+            setTimeout(go, session && session.token ? 900 : 1400);
+        })();
+    </script>
+</body>
+</html>

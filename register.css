@@ -1,0 +1,89 @@
+/* register.css — penyempurnaan halaman daftar, tetap memakai struktur Login.css */
+
+body {
+    background: #f5f7fa;
+}
+
+.login-card.register-card {
+    max-width: 440px;
+    padding: 30px 24px 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.register-card .logo-login { margin-bottom: 20px; }
+.register-card .brand-logo {
+    width: 78px;
+    height: 78px;
+    margin-bottom: 10px;
+}
+.register-card .logo-login h1 { font-size: 25px; color: #0f172a; }
+.register-card .logo-login h1 span { color: #2563eb; }
+.register-card .logo-login .brand-sub { font-size: 11px; }
+
+.register-heading { text-align: left; margin-bottom: 18px; }
+.register-heading h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: #0f172a;
+}
+.register-heading p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.input-group { margin-bottom: 15px; }
+.input-group input,
+.input-group select {
+    border-color: #e2e8f0;
+    border-radius: 12px;
+    background: #fbfdff;
+    color: #0f172a;
+}
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+    background: #fff;
+}
+.input-group input::placeholder { color: #9aa6b8; font-size: 13px; }
+
+#siswaFields {
+    padding: 12px;
+    margin-bottom: 4px;
+    border-radius: 14px;
+    background: #f6f9ff;
+    border: 1px solid #e6eef9;
+}
+#siswaFields .input-group:last-child { margin-bottom: 0; }
+
+.btn-masuk {
+    border-radius: 10px;
+    background: #2563eb;
+    font-size: 15px;
+    min-height: 50px;
+    margin-top: 12px;
+}
+.btn-masuk:hover { background: #1d4ed8; }
+.btn-masuk:disabled { background: #93b4ee; }
+
+.register {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #64748b;
+}
+.register a { color: #1d4ed8; }
+
+@media (max-width: 420px) {
+    .login-card.register-card { padding: 24px 18px 22px; }
+    .register-card .brand-logo { width: 68px; height: 68px; }
+}
+
+@media (min-width: 620px) {
+    .login-card.register-card { max-width: 460px; padding: 36px 34px 30px; }
+}

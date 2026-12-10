@@ -1,0 +1,920 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] { display: none !important; }
+
+:root {
+    --blue: #1167e8;
+    --blue-dark: #0758cf;
+    --text: #18243a;
+    --muted: #8a96a6;
+    --border: #e4e9ef;
+    --background: #f8fafc;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #dcecff;
+    color: var(--text);
+}
+
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.upload-container {
+
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+
+    margin: auto;
+
+    background: #ffffff;
+
+    padding-bottom: 30px;
+
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.upload-header {
+
+    height: 65px;
+
+    display: grid;
+
+    grid-template-columns: 45px 1fr 45px;
+
+    align-items: center;
+
+    padding: 0 17px;
+
+    border-bottom: 1px solid #edf0f4;
+
+}
+
+
+.upload-header h1 {
+
+    text-align: center;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.back-btn,
+.more-btn {
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+
+    background: transparent;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+}
+
+
+.more-btn {
+
+    justify-self: end;
+
+}
+
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.upload-content {
+
+    padding: 20px 22px 35px;
+
+}
+
+
+/* =====================================
+   JENIS LAPORAN (HILANG / DITEMUKAN)
+===================================== */
+
+.report-type-section {
+    margin-bottom: 26px;
+}
+
+.report-type-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.report-type-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .18s, background .18s, box-shadow .18s;
+}
+
+.report-type-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.report-type-option .rt-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: #eff6ff;
+    color: var(--blue);
+}
+
+.report-type-option.found .rt-icon {
+    background: #e7f6f5;
+    color: #0d9488;
+}
+
+.report-type-option .rt-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.report-type-option strong {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.report-type-option small {
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1.25;
+}
+
+.report-type-option .rt-check {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    font-size: 12px;
+    color: var(--blue);
+    opacity: 0;
+}
+
+.report-type-option.found .rt-check { color: #0d9488; }
+
+.report-type-option.is-selected {
+    border-color: var(--blue);
+    background: #f5f9ff;
+    box-shadow: 0 4px 14px rgba(17, 103, 232, .1);
+}
+
+.report-type-option.found.is-selected {
+    border-color: #0d9488;
+    background: #f2fbfa;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, .1);
+}
+
+.report-type-option.is-selected .rt-check { opacity: 1; }
+
+.report-type-option:has(input:focus-visible) {
+    outline: 3px solid rgba(17, 103, 232, .25);
+    outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+    .report-type-options { grid-template-columns: 1fr; }
+}
+
+/* =====================================
+   FOTO UPLOAD
+===================================== */
+
+.photo-section {
+
+    text-align: center;
+
+    margin-bottom: 27px;
+
+}
+
+
+.photo-upload {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    cursor: pointer;
+
+}
+
+
+.camera-icon {
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 17px;
+
+    background: #eaf4ff;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: var(--blue);
+
+    font-size: 25px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.photo-upload h2 {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.photo-upload p {
+
+    max-width: 220px;
+
+    font-size: 8px;
+
+    line-height: 1.6;
+
+    color: var(--muted);
+
+    margin-top: 4px;
+
+}
+
+
+/* =====================================
+   PREVIEW
+===================================== */
+
+.preview-container {
+
+    display: none;
+
+    margin-top: 14px;
+
+}
+
+
+.preview-container.show {
+
+    display: block;
+
+}
+
+
+.preview-container img {
+
+    width: 100%;
+
+    height: 170px;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+.form-group {
+
+    margin-bottom: 18px;
+
+}
+
+
+.form-group label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    margin-bottom: 8px;
+
+}
+
+
+.form-group label i {
+
+    width: 18px;
+
+    color: #65758b;
+
+    font-size: 12px;
+
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    border: 1px solid var(--border);
+
+    background: #ffffff;
+
+    border-radius: 11px;
+
+    padding: 12px 13px;
+
+    outline: none;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 10px;
+
+    color: var(--text);
+
+    transition: .2s;
+
+}
+
+
+.form-group input {
+
+    height: 43px;
+
+}
+
+
+.form-group select {
+
+    height: 43px;
+
+}
+
+
+.form-group textarea {
+
+    resize: none;
+
+    line-height: 1.6;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: var(--blue);
+
+    box-shadow:
+        0 0 0 3px rgba(17,103,232,.08);
+
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: #a0a9b6;
+
+}
+
+
+/* =====================================
+   SUBMIT
+===================================== */
+
+.submit-btn {
+
+    width: 100%;
+
+    height: 47px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: var(--blue);
+
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    cursor: pointer;
+
+    margin-top: 8px;
+
+    box-shadow:
+        0 8px 18px rgba(17,103,232,.22);
+
+}
+
+
+.submit-btn:hover {
+
+    background: var(--blue-dark);
+
+}
+
+
+/* =====================================
+   DESKTOP
+===================================== */
+
+@media (min-width: 700px) {
+
+    body {
+        padding: 30px 0;
+    }
+
+    .upload-container {
+
+        border-radius: 28px;
+
+        box-shadow:
+            0 20px 70px rgba(30,80,140,.18);
+
+    }
+
+}
+
+@media (max-width: 380px) {
+    .upload-content { padding: 16px 14px 28px; }
+    .form-group label { font-size: 12px; }
+    .form-group input, .form-group select, .form-group textarea { font-size: 14px; }
+    .submit-btn { font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  body { background: #f5f7fa; }
+  .upload-container { max-width: 1100px; min-height:100vh; box-shadow:0 10px 40px rgba(15,23,42,.08); padding-bottom:40px; }
+  .upload-header { height:72px; padding:0 28px; }
+  .upload-header h1 { font-size:20px; }
+  .upload-content { max-width:760px; margin:0 auto; padding:24px 28px 40px; }
+  .photo-upload h2 { font-size:18px; }
+  .photo-upload p { font-size:13px; }
+  .form-group label { font-size:13px; }
+  .form-group input, .form-group select, .form-group textarea { font-size:14px; }
+  .submit-btn { font-size:15px; height:52px; }
+}
+
+/* =====================================
+   VERIFIKASI FOTO (PHOTO GUARD)
+===================================== */
+
+.preview-container { position: relative; }
+
+.remove-photo {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, .62);
+    color: #fff;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(3px);
+}
+
+.remove-photo:hover { background: rgba(15, 23, 42, .82); }
+
+.photo-guard {
+    margin-top: 14px;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f8fbff;
+    transition: .2s;
+}
+
+.pg-head { display: flex; align-items: flex-start; gap: 10px; }
+
+.pg-icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: #eaf4ff;
+    color: var(--blue);
+}
+
+.photo-guard h3 { margin: 0; font-size: 11px; font-weight: 600; color: var(--text); }
+.photo-guard p { margin: 2px 0 0; font-size: 9px; line-height: 1.55; color: var(--muted); }
+
+.photo-guard.is-ok { border-color: #cbe7d4; background: #f4fbf6; }
+.photo-guard.is-ok .pg-icon { background: #e3f4e8; color: #2f7d4c; }
+
+.photo-guard.is-warn { border-color: #f0dcb3; background: #fffbf2; }
+.photo-guard.is-warn .pg-icon { background: #fbeed2; color: #a06a12; }
+
+.photo-guard.is-block { border-color: #efc4c4; background: #fff6f6; }
+.photo-guard.is-block .pg-icon { background: #fbe0e0; color: #b23535; }
+
+.photo-guard.is-loading { border-color: #cfe0f0; background: #f5f9ff; }
+
+.pg-scan { margin-top: 10px; }
+.pg-scan span { display: block; margin-top: 5px; font-size: 9px; color: var(--muted); }
+
+.pg-scan-bar { height: 6px; border-radius: 99px; background: #e6eef7; overflow: hidden; }
+.pg-scan-bar i {
+    display: block;
+    width: 40%;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--blue);
+    animation: pgScan 1.1s ease-in-out infinite;
+}
+
+@keyframes pgScan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(260%); }
+}
+
+.pg-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 12px; }
+.pg-meter { display: flex; flex-direction: column; gap: 4px; }
+
+.pg-meter-top { display: flex; align-items: center; justify-content: space-between; font-size: 9px; font-weight: 500; color: #5d6b7d; }
+.pg-meter-top b { font-weight: 600; color: #2b3a4d; }
+
+.pg-bar { height: 5px; border-radius: 99px; background: #e6eef7; overflow: hidden; }
+.pg-bar i { display: block; width: 0; height: 100%; border-radius: 99px; background: var(--blue); transition: width .45s ease; }
+.is-warn .pg-bar i { background: #e0a020; }
+.is-block .pg-bar i { background: #cf4444; }
+
+.pg-issues { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pg-issues li { display: flex; align-items: flex-start; gap: 7px; font-size: 9px; line-height: 1.5; color: #54657a; }
+.pg-issues li i { margin-top: 2px; font-size: 10px; }
+.pg-issues li.block { color: #a32e2e; font-weight: 500; }
+.pg-issues li.warn { color: #96631a; }
+
+/* =====================================
+   PERINGATAN PENIPUAN
+===================================== */
+
+.fraud-warning {
+    margin-bottom: 18px;
+    padding: 12px 13px;
+    border: 1px solid #f0c9c9;
+    border-radius: 14px;
+    background: #fff7f7;
+}
+
+.fraud-warning h4 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    color: #a92b2b;
+}
+
+.fraud-warning p { margin: 0; font-size: 9px; line-height: 1.65; color: #7c4a4a; }
+.fraud-warning p b { color: #8f2424; }
+
+.fraud-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 9px;
+    line-height: 1.5;
+    color: #3c4a5c;
+    cursor: pointer;
+}
+
+.fraud-check input {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    margin: 1px 0 0;
+    accent-color: var(--blue);
+}
+
+.fraud-warning.shake { animation: fraudShake .42s; border-color: #d64545; }
+
+@keyframes fraudShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+/* =====================================
+   MODAL PERINGATAN FOTO
+===================================== */
+
+.guard-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(10, 20, 35, .55);
+}
+
+.guard-modal.show { display: flex; }
+
+.guard-modal-card {
+    width: 100%;
+    max-width: 360px;
+    padding: 20px 18px;
+    border-radius: 18px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, .28);
+    animation: gmPop .2s ease;
+}
+
+@keyframes gmPop {
+    from { transform: scale(.94); opacity: .6; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.gm-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: #fbe0e0;
+    color: #b23535;
+}
+
+.guard-modal.warn .gm-icon { background: #fbeed2; color: #a06a12; }
+
+.guard-modal h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.guard-modal p { margin: 0; font-size: 10.5px; line-height: 1.6; color: #54657a; text-align: left; }
+
+.gm-reasons {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    text-align: left;
+    font-size: 10px;
+    line-height: 1.55;
+    color: #a32e2e;
+}
+
+.gm-reasons li { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 4px; }
+.gm-reasons li:last-child { margin-bottom: 0; }
+.gm-reasons li i { margin-top: 2px; }
+
+.gm-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+.gm-btn {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 11px;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gm-btn.primary { background: var(--blue); color: #fff; }
+.gm-btn.primary:hover { background: var(--blue-dark); }
+.gm-btn.ghost { background: #f1f5f9; color: #415268; }
+.gm-btn.ghost:hover { background: #e6edf5; }
+
+@media (min-width: 1024px) {
+    .photo-guard { padding: 16px; border-radius: 16px; }
+    .photo-guard h3 { font-size: 14px; }
+    .photo-guard p,
+    .pg-issues li,
+    .pg-meter-top { font-size: 12px; }
+    .pg-icon { width: 40px; height: 40px; font-size: 16px; }
+    .fraud-warning { padding: 16px; }
+    .fraud-warning h4 { font-size: 13px; }
+    .fraud-warning p,
+    .fraud-check { font-size: 12px; }
+    .guard-modal-card { max-width: 430px; padding: 26px 24px; }
+    .guard-modal h3 { font-size: 19px; }
+    .guard-modal p { font-size: 13px; }
+    .gm-reasons { font-size: 12px; }
+    .gm-btn { font-size: 13px; padding: 13px; }
+}
+
+/* =====================================
+   PENYEMPURNAAN TAMPILAN UPLOAD
+   ===================================== */
+
+.upload-head-copy h1 { text-align: center; }
+.upload-head-copy p {
+    text-align: center;
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: var(--muted);
+}
+
+.upload-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Label bagian bernomor */
+.section-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.step-dot {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, .25);
+}
+.section-label h2 { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.section-label p { margin-top: 2px; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+
+/* Kotak unggah foto yang benar-benar terlihat */
+.photo-upload {
+    width: 100%;
+    padding: 28px 20px;
+    border: 2px dashed #bcd4f2;
+    border-radius: 12px;
+    background: #f8fbff;
+    transition: border-color .18s ease, background .18s ease;
+}
+.photo-upload:hover {
+    border-color: var(--blue);
+    background: #f1f7ff;
+}
+.photo-upload .camera-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, .12);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+.photo-upload h3 { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.photo-upload p { max-width: 280px; font-size: 10.5px; line-height: 1.65; color: var(--muted); margin-top: 5px; }
+.upload-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .24);
+}
+
+.preview-container { margin-top: 12px; border-radius: 16px; overflow: hidden; }
+.preview-container img { height: auto; max-height: 320px; object-fit: cover; }
+
+/* Grid dua kolom untuk isian */
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 4px;
+}
+.field-grid .form-group { margin-bottom: 0; }
+.field-grid .span-2 { grid-column: 1 / -1; }
+.field-hint { display: block; margin-top: 6px; color: #7e8999; font-size: 10.5px; }
+
+/* Teks label & input lebih nyaman */
+.form-group label { font-size: 11.5px; font-weight: 600; }
+.form-group input, .form-group select { height: 46px; font-size: 16px; }
+.form-group textarea { font-size: 16px; min-height: 108px; }
+.form-group input::placeholder, .form-group textarea::placeholder { font-size: 12.5px; }
+.fraud-warning h4 { font-size: 11.5px; }
+.fraud-warning p { font-size: 10.5px; }
+.fraud-check { font-size: 10.5px; }
+.submit-btn { height: 52px; font-size: 13.5px; margin-top: 16px; border-radius: 14px; }
+
+@media (max-width: 420px) {
+    .field-grid { grid-template-columns: 1fr; }
+    .field-grid .span-2 { grid-column: auto; }
+}
+
+@media (min-width: 1024px) {
+    .upload-container { max-width: 1160px; }
+    .upload-head-copy p { font-size: 12px; }
+    .upload-content { max-width: none; padding: 30px 34px 48px; }
+    .upload-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 30px;
+        align-items: start;
+    }
+    .photo-section { position: sticky; top: 26px; }
+    .section-label h2 { font-size: 17px; }
+    .section-label p { font-size: 12px; }
+    .photo-upload { padding: 36px 24px; }
+    .photo-upload h3 { font-size: 16px; }
+    .photo-upload p { font-size: 12px; }
+    .preview-container img { max-height: 380px; }
+    .form-group label { font-size: 12.5px; }
+    .form-group input, .form-group select, .form-group textarea { font-size: 14px; }
+    .form-group input::placeholder, .form-group textarea::placeholder { font-size: 13px; }
+    .form-group input, .form-group select { height: 48px; }
+    .fraud-warning h4 { font-size: 13px; }
+    .fraud-warning p, .fraud-check { font-size: 12px; }
+    .submit-btn { font-size: 15px; height: 54px; }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - findTels</title>
+
+    <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+    <link rel="stylesheet" href="Login.css">
+    <link rel="stylesheet" href="ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo-login">
+            <img src="img/logo-telesandi.png" alt="Logo SMK Telekomunikasi Telesandi Bekasi" class="brand-logo">
+            <h1>find<span>Tels</span></h1>
+            <p class="brand-sub">SMK Telekomunikasi Telesandi Bekasi</p>
+        </div>
+
+        <div class="login-heading">
+            <h2>Pilih akun Google kamu</h2>
+            <p>Akun Google yang sudah aktif di perangkat ini akan <b>muncul otomatis</b>. Kamu cukup mengetuk fotomu — tanpa mengetik email atau password.</p>
+        </div>
+
+        <label class="consent-card" for="consentCheck">
+            <input type="checkbox" id="consentCheck">
+            <span class="consent-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            <span class="consent-text">
+                <strong>Saya mempercayai findTels.</strong>
+                Dengan mencentang, saya menyetujui bahwa data pribadi saya <b>tidak akan disebar, dijual, atau dibagikan</b> kepada pihak lain. Hanya saya yang mengetahui data tersebut, dan data hanya dipakai untuk login serta identitas laporan saya.
+            </span>
+        </label>
+
+        <p class="consent-error" id="consentError" role="alert"></p>
+
+        <div class="step-hint" id="stepHint">
+            <i class="fa-solid fa-hand-pointer"></i>
+            <span>Centang persetujuan di atas — daftar akun Google kamu akan langsung terbuka.</span>
+        </div>
+
+        <div class="google-area">
+            <div id="googleButton" class="google-button-slot is-locked" aria-live="polite"></div>
+            <button type="button" class="google-gate" id="googleGate">
+                <i class="fa-solid fa-lock"></i>
+                Selesaikan persetujuan dulu untuk memilih akun Google
+            </button>
+        </div>
+
+        <button type="button" class="google-retry" id="googleRetry" hidden>
+            <i class="fa-brands fa-google"></i> Tampilkan akun Google lagi
+        </button>
+
+        <p class="form-message" id="googleMessage" role="alert"></p>
+
+        <div class="trust-row" aria-label="Jaminan keamanan">
+            <span><i class="fa-solid fa-shield-halved"></i> Verifikasi Google</span>
+            <span><i class="fa-solid fa-eye-slash"></i> Data privat</span>
+            <span><i class="fa-solid fa-lock"></i> Tanpa password Google</span>
+        </div>
+
+        <button type="button" class="privacy-link" id="privacyBtn">
+            <i class="fa-solid fa-circle-info"></i> Baca rincian privasi
+        </button>
+
+        <details class="manual-access" id="manualLogin" open>
+            <summary>Login manual / admin</summary>
+
+            <form id="loginForm" novalidate>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="loginEmail" name="email" placeholder="Masukkan Email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" name="password" class="has-toggle" placeholder="Masukkan Password"
+                           autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" data-target="loginPassword"
+                            aria-label="Tampilkan password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <p class="form-message" id="loginMessage" role="alert"></p>
+
+                <button type="submit" class="btn-masuk">Masuk</button>
+            </form>
+
+            <div class="demo-box">
+                <strong><i class="fa-solid fa-circle-info"></i> Akun demo &amp; hak akses</strong>
+
+                <div class="demo-account">
+                    <div class="demo-account-head">
+                        <span class="demo-role-badge admin"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+                        <button type="button" data-fill-account="admin">Isi otomatis</button>
+                    </div>
+                    <div class="demo-account-row"><span>Username</span><b>admin@findtels.id</b></div>
+                    <div class="demo-account-row"><span>Password</span><b>admin123</b></div>
+                </div>
+
+                <div class="demo-account">
+                    <div class="demo-account-head">
+                        <span class="demo-role-badge user"><i class="fa-solid fa-user"></i> User</span>
+                        <button type="button" data-fill-account="user">Isi otomatis</button>
+                    </div>
+                    <div class="demo-account-row"><span>Username</span><b>user@findtels.id</b></div>
+                    <div class="demo-account-row"><span>Password</span><b>user123</b></div>
+                </div>
+            </div>
+
+            <div class="register">
+                Belum punya akun manual? <a href="register.html">Daftar</a>
+            </div>
+        </details>
+
+    </div>
+
+    <div class="privacy-modal" id="privacyModal" hidden>
+        <div class="privacy-backdrop" data-close-privacy></div>
+        <section class="privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+            <button type="button" class="privacy-close" id="privacyClose" aria-label="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="privacy-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h3 id="privacyTitle">Privasi &amp; Data Kamu</h3>
+            <p class="privacy-sub">findTels memakai Google hanya untuk memastikan bahwa kamu benar-benar pemilik akun.</p>
+            <ul class="privacy-list">
+                <li><i class="fa-solid fa-check"></i><span>Yang diambil hanya <b>nama, email, dan foto profil Google</b>. Password Google tidak pernah diterima findTels.</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Data pribadi <b>tidak disebar, dijual, atau dibagikan</b> ke pihak lain.</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Data hanya dipakai untuk login, identitas laporan, dan percakapan klaim milikmu.</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Hanya kamu yang mengetahui data pribadimu. Kontak pada laporan hanya ditampilkan sesuai kebutuhan verifikasi klaim.</span></li>
+            </ul>
+            <button type="button" class="privacy-ok" data-close-privacy>Mengerti</button>
+        </section>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    <script src="login.js"></script>
+
+</body>
+</html>

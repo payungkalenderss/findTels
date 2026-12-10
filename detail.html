@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+  <title>Detail Barang - findTels</title>
+  <link rel="stylesheet" href="detail.css">
+  <link rel="stylesheet" href="desktop-full.css">
+  <link rel="stylesheet" href="notif-badge.css">
+  <link rel="stylesheet" href="ui.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    .detail-status.lost { background:#eaf4ff; color:#1167e8; }
+    .detail-status.returned { background:#e8f7f6; color:#116d76; }
+    .action-row { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+    .action-btn { flex:1; min-width:140px; height:42px; border:none; border-radius:11px; font:600 10px Poppins,sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .btn-primary { background:#1167e8; color:#fff; }
+    .btn-success { background:#116d76; color:#fff; }
+    .btn-danger { background:#fee2e2; color:#dc2626; }
+    .btn-secondary { background:#f1f5f9; color:#334155; }
+    .btn-primary:hover{background:#0758cf}
+    .btn-success:hover{filter:brightness(.95)}
+    .btn-danger:hover{background:#fecaca}
+    .contact-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .contact-link{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;background:#f1f5f9;color:#334155;text-decoration:none;font-size:9px;font-weight:600}
+    .contact-link.wa{background:#ecfdf3;color:#047857}
+    .small-note{font-size:9px;color:#7d8999;margin-top:6px}
+    .modal-box input,.modal-box select{width:100%;height:40px;margin-top:8px;padding:0 11px;border:1px solid #e5ebf2;border-radius:10px;font:500 12px Poppins,sans-serif;outline:none}
+    .modal-box label{display:block;font-size:9px;color:#68778a;margin-top:10px;font-weight:600}
+    .modal-box .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .hidden{display:none !important}
+    .related-section{margin-top:22px;padding-top:18px;border-top:1px solid #e5ebf2}
+    .related-section h3{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:10px}
+    .related-list{display:grid;grid-template-columns:1fr;gap:8px}
+    .related-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #e5ebf2;border-radius:10px;background:#fff;text-decoration:none;color:#0f172a}
+    .related-item:hover{border-color:#94a3b8}
+    .related-item img{width:46px;height:46px;border-radius:8px;object-fit:cover;background:#eef2f7;flex-shrink:0}
+    .related-item .ri-body{min-width:0}
+    .related-item strong{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .related-item span{display:block;font-size:10.5px;color:#64748b}
+    @media(min-width:700px){.related-list{grid-template-columns:repeat(3,1fr)}.related-item{flex-direction:column;align-items:flex-start}.related-item img{width:100%;height:90px}}
+    @media (max-width:380px){ .action-btn{font-size:12px;height:44px} .info-row strong,.description p,.claim-title p,.small-note{font-size:11px} .modal-box input,.modal-box select,.modal-box textarea{font-size:14px} .contact-link{font-size:11px} }
+  </style>
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+<body>
+  <aside class="desktop-sidebar">
+    <div class="sb-brand"><div class="sb-logo"><img src="img/logo-telesandi.png" alt="Logo findTels"></div><div><div class="sb-title">find<span>Tels</span></div><div class="sb-sub">SMK Telesandi Bekasi</div></div></div>
+    <nav class="sb-nav">
+      <a href="home.html" class="sb-link"><i class="fa-solid fa-house"></i> Beranda</a>
+      <a href="search.html" class="sb-link active"><i class="fa-solid fa-magnifying-glass"></i> Cari Barang</a>
+      <a href="upload.html" class="sb-link primary"><i class="fa-solid fa-plus"></i> Laporkan Barang Hilang</a>
+      <a href="notifikasi.html" class="sb-link"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span> Notifikasi</a>
+    <a href="chat.html" class="sb-link"><span class="chat-link-wrap"><i class="fa-solid fa-comments"></i><span class="chat-badge" data-chat-badge hidden>0</span></span> Pesan &amp; Klaim</a>
+      <a href="profile.html" class="sb-link"><i class="fa-solid fa-user"></i> Profil</a>
+      <a href="sampah.html" class="sb-link"><i class="fa-solid fa-trash-can"></i> Sampah</a>
+    </nav>
+    <div class="sb-footer"><div>Detail laporan.</div></div>
+  </aside>
+  <div class="detail-container">
+    <header class="detail-header">
+      <a href="home.html" class="back-btn" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></a>
+      <h1>Detail Barang</h1>
+      <div class="detail-header-actions">
+        <button class="share-btn" id="bookmarkBtn" type="button" aria-label="Simpan laporan" title="Simpan laporan" aria-pressed="false"><i class="fa-regular fa-bookmark"></i></button>
+        <button class="share-btn" id="shareBtn" type="button" aria-label="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
+      </div>
+    </header>
+
+    <section class="detail-image">
+      <img id="dGambar" src="" alt="Foto Barang">
+      <div id="dStatusBadge" class="detail-status lost"><i class="fa-solid fa-circle-info"></i> <span>Hilang</span></div>
+    </section>
+
+    <main class="detail-content">
+      <div class="title-area">
+        <span class="category" id="dKategori">Kategori</span>
+        <h2 id="dNama">Memuat...</h2>
+        <p class="small-note" id="dMetaInfo"></p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div><span id="lokasiLabel">Lokasi Terakhir Dilihat</span><strong id="dLokasi">-</strong></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fa-regular fa-calendar"></i></div>
+          <div><span id="tanggalLabel">Tanggal Laporan</span><strong id="dTanggal">-</strong></div>
+        </div>
+        <div class="info-row" id="rowKontak" style="display:none;">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div style="flex:1;">
+            <span>Kontak Pelapor</span><strong id="dKontak">-</strong>
+            <div class="contact-actions" id="contactActions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="description">
+        <h3>Deskripsi & Ciri-ciri</h3>
+        <p id="dDeskripsi">-</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <section class="claim-section" id="claimSection">
+        <div class="claim-title">
+          <div class="claim-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          <div>
+            <h3>Merasa ini barangmu?</h3>
+            <p>Ajukan klaim dengan menjelaskan ciri-ciri khusus agar pelapor bisa memverifikasi.</p>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="action-btn btn-primary" id="openClaimBtn" type="button"><i class="fa-solid fa-paper-plane"></i> Ajukan Klaim</button>
+          <button class="action-btn btn-secondary" id="openEditBtn" type="button"><i class="fa-solid fa-pen"></i> Edit Laporan</button>
+        </div>
+        <div class="action-row">
+          <button class="action-btn btn-success" id="btnReturned" type="button"><i class="fa-solid fa-circle-check"></i> Tandai Dikembalikan</button>
+          <button class="action-btn btn-danger" id="btnDelete" type="button"><i class="fa-solid fa-trash"></i> Hapus</button>
+          <button class="action-btn btn-secondary hidden" id="btnRestore" type="button"><i class="fa-solid fa-rotate-left"></i> Pulihkan</button>
+        </div>
+      </section>
+
+      <section class="related-section" id="relatedSection" hidden>
+        <h3>Laporan terkait</h3>
+        <div class="related-list" id="relatedList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CLAIM MODAL -->
+  <div class="modal" id="claimModal">
+    <div class="modal-box">
+      <button class="close-modal" id="closeClaim" type="button"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-icon"><i class="fa-solid fa-hand"></i></div>
+      <h2>Ajukan Klaim</h2>
+      <p>Jelaskan ciri-ciri khusus barang, isi, atau bukti kepemilikan agar pelapor bisa memastikan.</p>
+      <label for="claimName">Nama kamu</label>
+      <input id="claimName" type="text" placeholder="Nama lengkap">
+      <label for="claimContact">Kontak kamu (opsional)</label>
+      <input id="claimContact" type="text" placeholder="Nomor HP / IG / lainnya">
+      <label for="claimDescription">Ciri-ciri / bukti kepemilikan</label>
+      <textarea id="claimDescription" placeholder="Contoh: ada stiker di belakang, isi dompet ada kartu pelajar atas nama..."></textarea>
+      <button class="confirm-claim" id="confirmClaim" type="button">Kirim Klaim</button>
+    </div>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div class="modal" id="editModal">
+    <div class="modal-box">
+      <button class="close-modal" id="closeEdit" type="button"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-icon"><i class="fa-solid fa-pen"></i></div>
+      <h2>Edit Laporan</h2>
+      <p>Perbarui data laporan.</p>
+      <label>Nama Barang</label>
+      <input id="eNama" type="text">
+      <div class="row2">
+        <div><label>Kategori</label><input id="eKategori" type="text"></div>
+        <div><label>Tanggal</label><input id="eTanggal" type="date"></div>
+      </div>
+      <label>Lokasi</label>
+      <input id="eLokasi" type="text">
+      <label>Kontak</label>
+      <input id="eKontak" type="text">
+      <label>Deskripsi</label>
+      <textarea id="eDeskripsi"></textarea>
+      <button class="confirm-claim" id="saveEdit" type="button">Simpan Perubahan</button>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="notif-badge.js"></script>
+  <script src="ui.js"></script>
+  <script src="browser-notify.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const params = new URLSearchParams(window.location.search);
+      const selectedId = params.get("id") || localStorage.getItem("selectedBarangId");
+      const UI = window.TelsUI || {
+        toast: function () {},
+        info: function () { return Promise.resolve(true); },
+        alert: function () { return Promise.resolve(true); },
+        confirm: function () { return Promise.resolve(false); }
+      };
+      if (!selectedId) {
+        await UI.info({ title: "Data tidak ditemukan", message: "Data barang tidak ditemukan!", buttonText: "Kembali" });
+        window.location.href = "home.html";
+        return;
+      }
+      const wantClaim = params.get("claim") === "1";
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHtml = (str) => String(str == null ? '' : str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+      const me = (window.TelsAuth && TelsAuth.getCurrentUser) ? TelsAuth.getCurrentUser() : null;
+      let barang = null;
+      let lastAction = null;
+      let myClaim = null;
+      let isSaved = false;
+
+      function isOwner() {
+        return !!(me && me.id && barang && barang.userId && String(barang.userId) === String(me.id));
+      }
+
+      function showModal(el, show) { el.classList.toggle('show', !!show); }
+      function fmtDate(ts) {
+        const n = Number(ts);
+        if (!isNaN(n) && n > 0) { try { return new Date(n).toLocaleString('id-ID'); } catch(e){} }
+        return '';
+      }
+      function onlyDigitsPhone(s) {
+        const d = String(s||'').replace(/[^0-9+]/g,'');
+        if (d.startsWith('+')) return d.slice(1);
+        if (d.startsWith('0')) return '62' + d.slice(1);
+        return d.replace(/[^0-9]/g,'');
+      }
+      function isLikelyPhone(s){ return /[0-9]{8,}/.test(String(s||'')); }
+      function safeImageSrc(value) {
+        const src = String(value == null ? '' : value).trim();
+        return /^(data:image\/|\/|\.\/|img\/|https?:\/\/)/i.test(src) ? src : 'img-placeholder.svg';
+      }
+
+      function renderBookmark() {
+        const btn = $('bookmarkBtn');
+        if (!btn) return;
+        btn.classList.toggle('is-saved', isSaved);
+        btn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+        btn.setAttribute('aria-label', isSaved ? 'Hapus dari laporan tersimpan' : 'Simpan laporan');
+        btn.title = isSaved ? 'Hapus dari tersimpan' : 'Simpan laporan';
+        btn.innerHTML = '<i class="' + (isSaved ? 'fa-solid' : 'fa-regular') + ' fa-bookmark"></i>';
+      }
+
+      async function loadSavedState() {
+        if (!me || !me.id || !barang) { isSaved = false; renderBookmark(); return; }
+        try {
+          const res = await TelsApi.bookmarks.list();
+          const items = (res && res.items) || [];
+          isSaved = items.some(b => String(b.id) === String(barang.id));
+        } catch (e) { isSaved = false; }
+        renderBookmark();
+      }
+
+      function render() {
+        if (!barang) return;
+        $('dGambar').src = safeImageSrc(barang.gambar);
+        $('dNama').innerText = (barang.nama || "Tanpa nama") + (barang.deleted ? " (Terhapus)" : "");
+        $('dKategori').innerText = barang.kategori || "Umum";
+        $('dLokasi').innerText = barang.lokasi || "-";
+        $('dTanggal').innerText = barang.tanggal || (barang.createdAt ? new Date(Number(barang.createdAt)).toLocaleDateString('id-ID') : "-");
+        $('dDeskripsi').innerText = barang.deskripsi || "Tidak ada deskripsi tambahan.";
+        const metaParts = [];
+        if (barang.reporterName) metaParts.push("Pelapor: " + barang.reporterName);
+        if (barang.createdAt) metaParts.push("Dilaporkan: " + fmtDate(barang.createdAt));
+        if (barang.updatedAt && barang.updatedAt !== barang.createdAt) metaParts.push("Diperbarui: " + fmtDate(barang.updatedAt));
+        $('dMetaInfo').textContent = metaParts.join(" • ");
+
+        const isReturned = barang.status === 'returned';
+        const isFound = barang.type === 'found';
+        const badge = $('dStatusBadge');
+        badge.className = 'detail-status ' + (isReturned ? 'returned' : (isFound ? 'found' : 'lost'));
+        badge.innerHTML = isReturned
+          ? '<i class="fa-solid fa-circle-check"></i> <span>Selesai</span>'
+          : (isFound
+            ? '<i class="fa-solid fa-hand-holding-heart"></i> <span>Ditemukan</span>'
+            : '<i class="fa-solid fa-circle-info"></i> <span>Hilang</span>');
+        if ($('lokasiLabel')) $('lokasiLabel').textContent = isFound ? 'Lokasi Barang Ditemukan' : 'Lokasi Terakhir Dilihat';
+        if ($('tanggalLabel')) $('tanggalLabel').textContent = isFound ? 'Tanggal Ditemukan' : 'Tanggal Hilang';
+
+        const kontak = String(barang.kontak || '').trim();
+        const rowKontak = $('rowKontak');
+        const contactActions = $('contactActions');
+        contactActions.innerHTML = '';
+        if (kontak) {
+          rowKontak.style.display = 'flex';
+          $('dKontak').innerText = kontak;
+          if (isLikelyPhone(kontak)) {
+            const wa = document.createElement('a');
+            wa.className = 'contact-link wa'; wa.target = '_blank'; wa.rel = 'noopener';
+            wa.href = 'https://wa.me/' + onlyDigitsPhone(kontak);
+            wa.innerHTML = '<i class="fa-brands fa-whatsapp"></i> WhatsApp';
+            contactActions.appendChild(wa);
+            const tel = document.createElement('a');
+            tel.className = 'contact-link'; tel.href = 'tel:' + String(kontak).replace(/[^0-9+]/g,'');
+            tel.innerHTML = '<i class="fa-solid fa-phone"></i> Telepon';
+            contactActions.appendChild(tel);
+          }
+          const copy = document.createElement('a');
+          copy.className = 'contact-link'; copy.href = '#';
+          copy.innerHTML = '<i class="fa-regular fa-copy"></i> Salin';
+          copy.addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await navigator.clipboard.writeText(kontak); UI.toast('Kontak disalin.', 'success'); }
+            catch(err) { UI.info({ title: 'Kontak pelapor', message: kontak, buttonText: 'Mengerti' }); }
+          });
+          contactActions.appendChild(copy);
+        } else {
+          rowKontak.style.display = 'none';
+        }
+
+        const owner = isOwner();
+        $('openEditBtn').classList.toggle('hidden', !owner || barang.deleted);
+        $('btnReturned').classList.toggle('hidden', !owner || barang.deleted || isReturned);
+        $('btnDelete').classList.toggle('hidden', !owner || barang.deleted);
+        $('btnRestore').classList.toggle('hidden', !owner || !barang.deleted);
+        renderClaimControls();
+      }
+
+      function renderClaimControls() {
+        if (!barang) return;
+        const owner = isOwner();
+        const btn = $('openClaimBtn');
+        const heading = document.querySelector('.claim-title h3');
+        const desc = document.querySelector('.claim-title p');
+        const returned = barang.status === 'returned';
+        const isFound = barang.type === 'found';
+        const activeClaim = myClaim && myClaim.status !== 'rejected' ? myClaim : null;
+
+        btn.dataset.mode = '';
+
+        if (owner) {
+          btn.innerHTML = '<i class="fa-solid fa-comments"></i> Percakapan Klaim';
+          btn.dataset.mode = 'chat-list';
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          if (heading) heading.textContent = 'Kelola laporanmu';
+          if (desc) desc.textContent = isFound
+            ? 'Ada yang mengklaim barang yang kamu temukan? Balas klaim dan verifikasi ciri-cirinya lewat percakapan.'
+            : 'Ada yang merasa barang ini miliknya? Balas klaim dan verifikasi ciri-cirinya lewat percakapan.';
+          return;
+        }
+
+        if (activeClaim) {
+          const approved = activeClaim.status === 'approved';
+          btn.innerHTML = '<i class="fa-solid fa-comments"></i> ' + (approved ? 'Klaim Disetujui - Buka Percakapan' : 'Buka Percakapan Klaim');
+          btn.dataset.mode = 'chat-claim';
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          if (heading) heading.textContent = approved ? 'Klaim kamu sudah disetujui' : 'Klaim kamu sedang berjalan';
+          if (desc) {
+            desc.textContent = approved
+              ? 'Pelapor sudah menyetujui klaim ini. Buka percakapan untuk melihat catatan dan mengatur pengambilan barang.'
+              : 'Kamu sudah mengajukan klaim untuk barang ini. Lanjutkan verifikasi dengan pelapor lewat percakapan.';
+          }
+          return;
+        }
+
+        btn.innerHTML = '<i class="fa-solid fa-hand-holding-heart"></i> Ajukan Klaim';
+        btn.dataset.mode = 'claim';
+        btn.disabled = barang.deleted || returned;
+        btn.style.opacity = (barang.deleted || returned) ? '0.6' : '1';
+        if (heading) heading.textContent = isFound ? 'Ini barang yang kamu hilangkan?' : 'Merasa ini barangmu?';
+        if (desc) {
+          desc.textContent = returned
+            ? 'Barang ini sudah ditandai selesai, klaim ditutup.'
+            : (isFound
+              ? 'Ajukan klaim dengan menjelaskan ciri-ciri khusus agar penemu bisa memverifikasi lewat percakapan.'
+              : 'Ajukan klaim dengan menjelaskan ciri-ciri khusus agar pelapor bisa memverifikasi lewat percakapan.');
+        }
+      }
+
+      async function load() {
+        try {
+          const res = await TelsApi.items.get(selectedId);
+          barang = res.item;
+          render();
+          await loadSavedState();
+        } catch (e) {
+          await UI.info({ title: "Data tidak ditemukan", message: e.message || "Data barang tidak ditemukan!", buttonText: "Kembali" });
+          window.location.href = "home.html";
+        }
+      }
+
+      async function loadMyClaim() {
+        if (!me || !me.id || !barang) { myClaim = null; return; }
+        try {
+          const res = await TelsApi.claims.list();
+          const list = (res && res.claims) ? res.claims : [];
+          myClaim = list.find(c => c.itemId == barang.id && c.claimerUserId === me.id) || null;
+        } catch (e) { myClaim = null; }
+      }
+
+      // Simpan / hapus laporan (tersimpan per akun)
+      $('bookmarkBtn').addEventListener('click', async () => {
+        if (!me || !me.id) {
+          UI.toast('Masuk dulu untuk menyimpan laporan.', 'warn');
+          setTimeout(function () { window.location.href = 'login.html'; }, 700);
+          return;
+        }
+        const btn = $('bookmarkBtn');
+        if (btn) btn.disabled = true;
+        try {
+          if (isSaved) {
+            await TelsApi.bookmarks.remove(selectedId);
+            isSaved = false;
+            UI.toast('Laporan dihapus dari tersimpan.', 'success');
+          } else {
+            await TelsApi.bookmarks.add(selectedId);
+            isSaved = true;
+            UI.toast('Laporan disimpan. Lihat di Profil → Tersimpan.', 'success');
+          }
+          renderBookmark();
+        } catch (e) {
+          UI.toast(e.message || 'Gagal menyimpan laporan.', 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
+
+      // Share
+      $('shareBtn').addEventListener('click', async () => {
+        const url = location.href;
+        const statusText = barang && barang.status === 'returned' ? 'Selesai'
+          : (barang && barang.type === 'found' ? 'Ditemukan' : 'Hilang');
+        const text = `Info barang di findTels: ${barang ? barang.nama : 'Barang'} (${statusText})`;
+        if (navigator.share) { try { await navigator.share({ title: 'findTels', text, url }); } catch(e){} }
+        else {
+          try { await navigator.clipboard.writeText(url); UI.toast('Link detail disalin.', 'success'); }
+          catch(e){ UI.info({ title: 'Bagikan laporan', message: url, buttonText: 'Mengerti' }); }
+        }
+      });
+
+      // Status actions
+      $('btnReturned').addEventListener('click', async () => {
+        const ok = await UI.confirm({
+          title: 'Tandai sudah dikembalikan',
+          message: 'Tandai barang ini sudah diterima kembali oleh pemilik?',
+          confirmText: 'Ya, sudah dikembalikan',
+          icon: 'fa-solid fa-circle-check'
+        });
+        if (!ok) return;
+        try { const res = await TelsApi.items.update(selectedId, { status: 'returned' }); barang = res.item; render(); UI.toast('Barang ditandai sudah dikembalikan.', 'success'); }
+        catch(e){ UI.toast(e.message || 'Gagal memperbarui status.', 'error'); }
+      });
+      $('btnDelete').addEventListener('click', async () => {
+        const ok = await UI.confirm({
+          title: 'Pindahkan ke sampah',
+          message: 'Hapus barang ini (pindahkan ke sampah)?',
+          confirmText: 'Ya, pindahkan',
+          tone: 'danger'
+        });
+        if (!ok) return;
+        try { const res = await TelsApi.items.update(selectedId, { deleted: true }); barang = res.item; render(); UI.toast('Barang dipindahkan ke sampah.', 'success'); }
+        catch(e){ UI.toast(e.message || 'Gagal menghapus barang.', 'error'); }
+      });
+      $('btnRestore').addEventListener('click', async () => {
+        try { const res = await TelsApi.items.update(selectedId, { deleted: false }); barang = res.item; render(); UI.toast('Barang berhasil dipulihkan.', 'success'); }
+        catch(e){ UI.toast(e.message || 'Gagal memulihkan barang.', 'error'); }
+      });
+
+      // Claim modal
+      const claimModal = $('claimModal');
+
+      async function openClaimModal() {
+        if (!me || !me.id) {
+          await UI.info({ title: 'Masuk dulu', message: 'Silakan masuk dulu untuk mengajukan klaim dan berkomunikasi dengan pelapor.', buttonText: 'Buka halaman masuk' });
+          window.location.href = 'login.html';
+          return;
+        }
+        if (!barang || barang.deleted || barang.status === 'returned' || isOwner()) return;
+        $('claimName').value = me.name || '';
+        $('claimName').readOnly = true;
+        $('claimContact').value = me.contact || me.phone || '';
+        showModal(claimModal, true);
+        setTimeout(function () { try { $('claimDescription').focus(); } catch (e) {} }, 120);
+      }
+
+      async function maybeOpenClaimFromParam() {
+        if (!wantClaim) return;
+        if (myClaim && myClaim.status !== 'rejected') {
+          window.location.href = 'chat.html?claim=' + encodeURIComponent(myClaim.id);
+          return;
+        }
+        if (!me) {
+          await UI.info({ title: 'Masuk dulu', message: 'Silakan masuk dulu untuk mengajukan klaim.', buttonText: 'Buka halaman masuk' });
+          window.location.href = 'login.html';
+          return;
+        }
+        if (barang && !barang.deleted && barang.status !== 'returned' && !isOwner()) {
+          openClaimModal();
+        }
+      }
+
+      $('openClaimBtn').addEventListener('click', () => {
+        const mode = $('openClaimBtn').dataset.mode;
+        if (mode === 'chat-list') { window.location.href = 'chat.html'; return; }
+        if (mode === 'chat-claim' && myClaim) { window.location.href = 'chat.html?claim=' + encodeURIComponent(myClaim.id); return; }
+        openClaimModal();
+      });
+      $('closeClaim').addEventListener('click', () => showModal(claimModal, false));
+      claimModal.addEventListener('click', (e) => { if (e.target === claimModal) showModal(claimModal, false); });
+      $('confirmClaim').addEventListener('click', async () => {
+        if (!me || !me.id) {
+          await UI.info({ title: 'Masuk dulu', message: 'Silakan masuk dulu untuk mengajukan klaim.', buttonText: 'Buka halaman masuk' });
+          window.location.href = 'login.html';
+          return;
+        }
+        const desc = $('claimDescription').value.trim();
+        if (!desc) { UI.toast('Tuliskan ciri khusus / bukti kepemilikan terlebih dahulu.', 'warn'); return; }
+        const btn = $('confirmClaim');
+        btn.disabled = true;
+        btn.textContent = 'Mengirim...';
+        try {
+          const res = await TelsApi.items.claim(selectedId, {
+            message: desc,
+            claimerContact: $('claimContact').value.trim()
+          });
+          showModal(claimModal, false);
+          $('claimDescription').value = ''; $('claimContact').value = '';
+          const claimId = res && res.claim ? res.claim.id : null;
+          if (claimId) {
+            window.location.href = 'chat.html?claim=' + encodeURIComponent(claimId);
+          } else {
+            await UI.info({ title: 'Klaim terkirim', message: 'Klaim berhasil dikirim. Buka menu Pesan & Klaim untuk melanjutkan percakapan.', buttonText: 'Buka Pesan & Klaim' });
+            window.location.href = 'chat.html';
+          }
+        } catch (e) {
+          if (e && e.status === 409 && e.data && e.data.claim && e.data.claim.id) {
+            window.location.href = 'chat.html?claim=' + encodeURIComponent(e.data.claim.id);
+            return;
+          }
+          if (e && e.status === 401) {
+            await UI.info({ title: 'Sesi berakhir', message: 'Sesi login berakhir. Silakan masuk lagi untuk mengajukan klaim.', buttonText: 'Masuk lagi' });
+            window.location.href = 'login.html';
+            return;
+          }
+          UI.toast(e.message || 'Gagal mengirim klaim.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Kirim Klaim';
+        }
+      });
+
+      // Edit modal
+      const editModal = $('editModal');
+      $('openEditBtn').addEventListener('click', () => {
+        if (!barang) return;
+        $('eNama').value = barang.nama || '';
+        $('eKategori').value = barang.kategori || '';
+        $('eTanggal').value = barang.tanggal || '';
+        $('eLokasi').value = barang.lokasi || '';
+        $('eKontak').value = barang.kontak || '';
+        $('eDeskripsi').value = barang.deskripsi || '';
+        showModal(editModal, true);
+      });
+      $('closeEdit').addEventListener('click', () => showModal(editModal, false));
+      editModal.addEventListener('click', (e) => { if (e.target === editModal) showModal(editModal, false); });
+      $('saveEdit').addEventListener('click', async () => {
+        const payload = {
+          nama: $('eNama').value.trim(),
+          kategori: $('eKategori').value.trim(),
+          tanggal: $('eTanggal').value,
+          lokasi: $('eLokasi').value.trim(),
+          kontak: $('eKontak').value.trim(),
+          deskripsi: $('eDeskripsi').value.trim()
+        };
+        if (!payload.nama || !payload.lokasi) { UI.toast('Nama barang dan lokasi wajib diisi.', 'warn'); return; }
+        try {
+          const res = await TelsApi.items.update(selectedId, payload);
+          barang = res.item; render(); showModal(editModal, false);
+          UI.toast('Laporan berhasil diperbarui.', 'success');
+        } catch(e){ UI.toast(e.message || 'Gagal menyimpan perubahan.', 'error'); }
+      });
+
+      async function loadRelated() {
+        const section = $('relatedSection');
+        const list = $('relatedList');
+        if (!section || !list || !barang) return;
+        try {
+          const res = await TelsApi.items.list();
+          const all = (res && res.items) || [];
+          const cat = String(barang.kategori || '').toLowerCase();
+          const locWord = String(barang.lokasi || '').toLowerCase().split(/\s+/)[0] || '';
+          const related = all
+            .filter(b => String(b.id) !== String(barang.id) && !b.deleted)
+            .map(b => {
+              let score = 0;
+              if (cat && String(b.kategori || '').toLowerCase() === cat) score += 2;
+              if (locWord && String(b.lokasi || '').toLowerCase().includes(locWord)) score += 1;
+              return { b, score };
+            })
+            .filter(x => x.score > 0)
+            .sort((a, b) => b.score - a.score || Number(b.b.createdAt || 0) - Number(a.b.createdAt || 0))
+            .slice(0, 3)
+            .map(x => x.b);
+          if (!related.length) { section.hidden = true; return; }
+          list.innerHTML = related.map(b =>
+            '<a class="related-item" href="detail.html?id=' + encodeURIComponent(b.id) + '">' +
+              '<img src="' + escapeHtml(b.gambar || 'img-placeholder.svg') + '" alt="" loading="lazy">' +
+              '<span class="ri-body"><strong>' + escapeHtml(b.nama || 'Tanpa nama') + '</strong>' +
+              '<span>' + escapeHtml(b.lokasi || '-') + '</span></span>' +
+            '</a>').join('');
+          section.hidden = false;
+        } catch (e) { section.hidden = true; }
+      }
+
+      await load();
+      await loadMyClaim();
+      renderClaimControls();
+      loadRelated();
+      maybeOpenClaimFromParam();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo-telesandi.png">
+    <title>Profil Saya - findTels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="desktop-full.css">
+    <link rel="stylesheet" href="notif-badge.css">
+<link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <script src="dark-mode.js"></script>
+</head>
+<body>
+<aside class="desktop-sidebar">
+  <div class="sb-brand"><div class="sb-logo"><img src="img/logo-telesandi.png" alt="Logo findTels"></div><div><div class="sb-title">find<span>Tels</span></div><div class="sb-sub">SMK Telesandi Bekasi</div></div></div>
+  <nav class="sb-nav">
+    <a href="home.html" class="sb-link"><i class="fa-solid fa-house"></i> Beranda</a>
+    <a href="search.html" class="sb-link"><i class="fa-solid fa-magnifying-glass"></i> Cari Barang</a>
+    <a href="upload.html" class="sb-link primary"><i class="fa-solid fa-plus"></i> Laporkan Barang Hilang</a>
+    <a href="notifikasi.html" class="sb-link"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span> Notifikasi</a>
+    <a href="chat.html" class="sb-link"><span class="chat-link-wrap"><i class="fa-solid fa-comments"></i><span class="chat-badge" data-chat-badge hidden>0</span></span> Pesan &amp; Klaim</a>
+    <a href="profile.html" class="sb-link active"><i class="fa-solid fa-user"></i> Profil</a>
+    <a href="sampah.html" class="sb-link"><i class="fa-solid fa-trash-can"></i> Sampah</a>
+  </nav>
+  <div class="sb-footer"><div>Akun &amp; laporanmu.</div></div>
+</aside>
+<div class="app-container">
+    <section class="profile-hero">
+        <div class="hero-top">
+            <div class="hero-title-wrap">
+                <p class="hero-kicker">Akun & laporan kamu</p>
+                <h1>Profil Saya</h1>
+            </div>
+            <div class="hero-actions">
+                <div class="menu-wrap">
+                    <button class="icon-btn menu-btn" id="moreMenuBtn" title="Menu lainnya" aria-label="Menu lainnya"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                    <div class="more-menu" id="moreMenu">
+                        <div class="more-menu-head">
+                            <strong>Informasi</strong>
+                            <span>Detail akun & bantuan</span>
+                        </div>
+                        <div class="more-info">
+                            <div class="more-info-row"><span>Nama</span><strong id="menuInfoName">-</strong></div>
+                            <div class="more-info-row"><span>Email</span><strong id="menuInfoEmail">-</strong></div>
+                            <div class="more-info-row"><span>Status/Peran</span><strong id="menuInfoRole">-</strong></div>
+                            <div class="more-info-row"><span>ID Pengguna</span><strong id="menuInfoId">-</strong></div>
+                            <div class="more-info-row"><span>Bergabung</span><strong id="menuInfoJoined">-</strong></div>
+                        </div>
+                        <button class="more-item theme-row" id="themeToggleRow" type="button" role="switch" aria-checked="false" data-theme-toggle>
+                            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                            <span class="theme-row-label">Tema gelap</span>
+                            <span class="theme-switch" aria-hidden="true"><span class="theme-switch-knob"></span></span>
+                        </button>
+                        <button class="more-item" onclick="showAppInfo()"><i class="fa-solid fa-circle-info"></i><span>Ringkasan akun & laporan</span></button>
+                        <a class="more-item" href="chat.html"><i class="fa-solid fa-comments"></i><span>Pesan &amp; klaim barang</span></a>
+                        <button class="more-item" onclick="showHelp()"><i class="fa-solid fa-circle-question"></i><span>Bantuan & tips penggunaan</span></button>
+                        <a class="more-item" href="admin.html" id="adminMenuLink" style="display:none;"><i class="fa-solid fa-shield-halved"></i><span>Dashboard admin</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-main-card">
+            <div class="avatar-wrap">
+                <div class="avatar-container clickable-avatar" id="avatarContainer" onclick="openPhotoLightbox()" title="Lihat foto profil">
+                    <img id="profilePhoto" src="" alt="Foto Profil" style="display:none;">
+                    <span id="profileInitialText">S</span>
+                </div>
+                <button class="mini-edit" onclick="openEditModal()" title="Edit profil"><i class="fa-solid fa-camera"></i></button>
+            </div>
+            <div class="profile-main-info">
+                <h2 id="profileName">Pengguna Tels</h2>
+                <div class="role-row">
+                    <p id="profileRole" class="role-pill">Siswa - 11 RPL</p>
+                    <span id="adminBadge" class="admin-badge" style="display:none;"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+                    <span id="userBadge" class="admin-badge user-badge" style="display:none;"><i class="fa-solid fa-user"></i> User</span>
+                </div>
+                <div class="profile-meta">
+                    <span id="profileEmail"><i class="fa-regular fa-envelope"></i> -</span>
+                    <span id="profileJoined"><i class="fa-regular fa-calendar"></i> Bergabung: -</span>
+                </div>
+            </div>
+            <div class="profile-actions-col">
+                <button class="btn-primary-soft" onclick="openEditModal()"><i class="fa-solid fa-pen-to-square"></i> Edit Profil</button>
+                <button class="btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card stat-blue">
+                <div class="stat-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                <div><span class="stat-number" id="statAktif">0</span><span class="stat-label">Laporan Aktif</span></div>
+            </div>
+            <div class="stat-card stat-green">
+                <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <div><span class="stat-number" id="statSelesai">0</span><span class="stat-label">Dikembalikan</span></div>
+            </div>
+            <div class="stat-card stat-red">
+                <div class="stat-icon"><i class="fa-solid fa-trash-can"></i></div>
+                <div><span class="stat-number" id="statSampah">0</span><span class="stat-label">Di Sampah</span></div>
+            </div>
+            <div class="stat-card stat-purple">
+                <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <div><span class="stat-number" id="statTotal">0</span><span class="stat-label">Total Laporan</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-wrap">
+        <div class="panel report-panel">
+            <div class="panel-head">
+                <div>
+                    <h3>Laporan Saya</h3>
+                    <p id="panelSubtitle">Lihat, buka detail, tandai selesai, pulihkan, atau hapus laporan.</p>
+                </div>
+                <div class="search-mini">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="postSearch" placeholder="Cari laporan...">
+                </div>
+            </div>
+            <div class="tabs" id="postTabs">
+                <button class="tab active" data-tab="aktif">Aktif <span id="tabCountAktif">0</span></button>
+                <button class="tab" data-tab="tersimpan">Tersimpan <span id="tabCountTersimpan">0</span></button>
+                <button class="tab" data-tab="selesai">Selesai <span id="tabCountSelesai">0</span></button>
+                <button class="tab" data-tab="sampah">Sampah <span id="tabCountSampah">0</span></button>
+                <button class="tab" data-tab="semua">Semua <span id="tabCountSemua">0</span></button>
+            </div>
+            <div id="postsContainer" class="posts-container"></div>
+        </div>
+
+        <div class="side-col">
+            <div class="panel admin-panel" id="adminPanel" style="display:none;">
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="fa-solid fa-shield-halved"></i> Panel Admin</h3>
+                        <p>Pengelolaan pengguna, laporan, dan klaim.</p>
+                    </div>
+                </div>
+                <div class="admin-stats" id="adminStats">
+                    <div class="admin-stat"><span>Pengguna</span><strong id="adminStatUsers">-</strong></div>
+                    <div class="admin-stat"><span>Klaim Menunggu</span><strong id="adminStatClaims">-</strong></div>
+                    <div class="admin-stat"><span>Laporan Aktif</span><strong id="adminStatActive">-</strong></div>
+                    <div class="admin-stat"><span>Total Laporan</span><strong id="adminStatItems">-</strong></div>
+                </div>
+                <a class="admin-cta" href="admin.html"><i class="fa-solid fa-gauge-high"></i> Buka Dashboard Admin</a>
+            </div>
+
+            <div class="panel tips-panel">
+                <div class="panel-head">
+                    <div><h3>Tips & Panduan</h3><p>Biar laporanmu cepat ditemukan.</p></div>
+                </div>
+                <ul class="tips-list">
+                    <li><i class="fa-solid fa-camera"></i><span>Gunakan foto barang yang jelas dan terang.</span></li>
+                    <li><i class="fa-solid fa-location-dot"></i><span>Tulis lokasi terakhir yang spesifik (gedung/ruang).</span></li>
+                    <li><i class="fa-solid fa-phone"></i><span>Cantumkan kontak aktif agar mudah dihubungi.</span></li>
+                    <li><i class="fa-solid fa-circle-check"></i><span>Tandai selesai setelah barang kembali ke pemilik.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom-nav">
+        <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="search.html" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i><span>Cari</span></a>
+        <a href="upload.html" class="nav-item add-btn"><i class="fa-solid fa-plus"></i></a>
+        <a href="notifikasi.html" class="nav-item"><span class="bell-wrap"><i class="fa-solid fa-bell"></i><span class="notif-badge" data-notif-badge hidden>0</span></span><span>Notifikasi</span></a>
+        <a href="profile.html" class="nav-item active"><i class="fa-solid fa-user"></i><span>Profil</span></a>
+    </div>
+</div>
+
+<!-- Modal Edit Profil -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4>Edit Profil</h4>
+            <button class="btn-close-modal" onclick="closeEditModal()">&times;</button>
+        </div>
+        <div class="avatar-upload-wrapper">
+            <label for="inputPhotoFile" class="avatar-click-area" title="Klik untuk mengganti foto">
+                <div class="modal-avatar-preview">
+                    <img id="previewPhotoModal" src="" alt="Preview">
+                    <span id="previewInitialModal">S</span>
+                    <div class="avatar-camera-overlay"><i class="fa-solid fa-camera"></i></div>
+                </div>
+            </label>
+            <input type="file" id="inputPhotoFile" accept="image/*" style="display: none;">
+            <p class="upload-hint-text">Sentuh foto untuk memilih file baru</p>
+        </div>
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="inputName" placeholder="Masukkan Nama Lengkap">
+        </div>
+        <div class="form-group">
+            <label>Kelas / Status</label>
+            <div class="select-wrapper">
+                <select id="inputRole">
+                    <optgroup label="Siswa SMK Telesandi">
+                        <option value="Siswa - 10 RPL 1">Siswa - 10 RPL 1</option>
+                        <option value="Siswa - 10 RPL 2">Siswa - 10 RPL 2</option>
+                        <option value="Siswa - 10 RPL 3">Siswa - 10 RPL 3</option>
+                        <option value="Siswa - 10 RPL 4">Siswa - 10 RPL 4</option>
+                        <option value="Siswa - 11 RPL 1">Siswa - 11 RPL 1</option>
+                        <option value="Siswa - 11 RPL 2">Siswa - 11 RPL 2</option>
+                        <option value="Siswa - 11 RPL 3">Siswa - 11 RPL 3</option>
+                        <option value="Siswa - 11 RPL 4">Siswa - 11 RPL 4</option>
+                        <option value="Siswa - 12 RPL 1">Siswa - 12 RPL 1</option>
+                        <option value="Siswa - 12 RPL 2">Siswa - 12 RPL 2</option>
+                        <option value="Siswa - 12 RPL 3">Siswa - 12 RPL 3</option>
+                        <option value="Siswa - 12 RPL 4">Siswa - 12 RPL 4</option>
+                        <option value="Siswa - 10 TKJ 1">Siswa - 10 TKJ 1</option>
+                        <option value="Siswa - 10 TKJ 2">Siswa - 10 TKJ 2</option>
+                        <option value="Siswa - 11 TKJ 1">Siswa - 11 TKJ 1</option>
+                        <option value="Siswa - 11 TKJ 2">Siswa - 11 TKJ 2</option>
+                        <option value="Siswa - 12 TKJ 1">Siswa - 12 TKJ 1</option>
+                        <option value="Siswa - 12 TKJ 2">Siswa - 12 TKJ 2</option>
+                        <option value="Siswa - 10 DKV 1">Siswa - 10 DKV 1</option>
+                        <option value="Siswa - 10 DKV 2">Siswa - 10 DKV 2</option>
+                        <option value="Siswa - 11 DKV 1">Siswa - 11 DKV 1</option>
+                        <option value="Siswa - 11 DKV 2">Siswa - 11 DKV 2</option>
+                        <option value="Siswa - 12 DKV 1">Siswa - 12 DKV 1</option>
+                        <option value="Siswa - 12 DKV 2">Siswa - 12 DKV 2</option>
+                        <option value="Siswa - 10 Transmisi">Siswa - 10 Transmisi</option>
+                        <option value="Siswa - 11 Transmisi">Siswa - 11 Transmisi</option>
+                        <option value="Siswa - 12 Transmisi">Siswa - 12 Transmisi</option>
+                    </optgroup>
+                    <optgroup label="OSIS">
+                        <option value="OSIS Inti">OSIS Inti</option>
+                        <option value="Anggota OSIS">Anggota OSIS</option>
+                    </optgroup>
+                    <optgroup label="Ambalan">
+                        <option value="Dewan Ambalan">Dewan Ambalan</option>
+                        <option value="Ambalan">Ambalan</option>
+                    </optgroup>
+                    <optgroup label="Guru & Staf">
+                        <option value="Guru">Guru</option>
+                        <option value="Tenaga Pendidik">Tenaga Pendidik</option>
+                        <option value="Staf Sekolah">Staf Sekolah</option>
+                        <option value="Keamanan Sekolah">Keamanan Sekolah</option>
+                    </optgroup>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button onclick="closeEditModal()" class="btn-cancel">Batal</button>
+            <button onclick="saveProfile()" class="btn-save"><i class="fa-solid fa-check"></i> Simpan Perubahan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox Foto Profil -->
+<div class="lightbox-modal" id="lightboxModal" onclick="closePhotoLightbox(event)">
+    <div class="lightbox-content">
+        <button class="btn-close-lightbox" onclick="closePhotoLightbox()">&times;</button>
+        <img id="fullSizePhoto" src="" alt="Foto Profil Full">
+        <div id="fullSizeInitial" class="full-size-initial" style="display:none;">S</div>
+        <p id="lightboxCaption" class="lightbox-caption">Pengguna Tels</p>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="auth.js"></script>
+<script src="notif-badge.js"></script>
+<script src="ui.js"></script>
+<script src="browser-notify.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
